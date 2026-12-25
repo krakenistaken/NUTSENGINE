@@ -1,0 +1,15 @@
+(
+    projects: [
+        (
+            name: "MyFirstNutsGame",
+            project_path: "C:\\Users\\legen\\Desktop\\MyFirstNutsGame",
+            engine_version: "0.1.0-phase9",
+            editor_binary_rel_path: "bin/nuts_editor.exe",
+            player_binary_rel_path: "bin/nuts_player.exe",
+            startup_scene: "assets/scenes/main.nutscene",
+            created_unix_secs: 1798218705,
+            last_opened_unix_secs: 1798218705,
+        ),
+    ],
+    default_parent_dir: "C:\\Users\\legen\\Desktop",
+)

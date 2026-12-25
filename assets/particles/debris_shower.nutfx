@@ -1,0 +1,87 @@
+(
+    main: (
+        duration: 6.0,
+        looping: true,
+        prewarm: false,
+        start_delay: 0.0,
+        start_lifetime: (
+            min: 2.0,
+            max: 3.5,
+        ),
+        start_speed: (
+            min: 1.5,
+            max: 3.5,
+        ),
+        start_size: (
+            min: 0.06,
+            max: 0.16,
+        ),
+        start_rotation_deg: (
+            min: 0.0,
+            max: 360.0,
+        ),
+        angular_velocity_deg: (
+            min: -260.0,
+            max: 260.0,
+        ),
+        start_color_a: (0.9, 0.82, 0.68, 1.0),
+        start_color_b: (0.55, 0.42, 0.28, 1.0),
+        gravity_modifier: 1.0,
+        simulation_space: World,
+        simulation_speed: 1.0,
+        max_particles: 700,
+        play_on_awake: true,
+    ),
+    emission: (
+        enabled: true,
+        rate_over_time: 28.0,
+        rate_over_distance: 0.0,
+        bursts: [],
+    ),
+    shape: (
+        shape: Box(
+            half_extents: (1.5, 0.1, 1.5),
+        ),
+        randomize_direction: 0.6,
+    ),
+    velocity: (
+        enabled: true,
+        linear_force: (0.0, 0.0, 0.0),
+        orbital_velocity: (0.0, 0.0, 0.0),
+        radial_velocity: 0.0,
+        drag: 0.05,
+        turbulence_strength: 0.08,
+        turbulence_frequency: 2.4,
+    ),
+    color: (
+        enabled: true,
+        gradient: (
+            stops: ((0.0, (1.0, 1.0, 1.0, 1.0)), (0.5, (1.0, 1.0, 1.0, 0.9)), (0.85, (1.0, 1.0, 1.0, 0.5)), (1.0, (1.0, 1.0, 1.0, 0.0))),
+        ),
+    ),
+    size: (
+        enabled: true,
+        curve: LinearShrink,
+    ),
+    texture_sheet: (
+        enabled: false,
+        tiles_x: 1,
+        tiles_y: 1,
+        cycles: 1.0,
+        random_start_frame: false,
+    ),
+    renderer: (
+        collide_with_ground: true,
+        ground_y: 0.0,
+        collide_with_scene_colliders: false,
+        bounce: 0.35,
+        dampen: 0.25,
+        lifetime_loss_on_hit: 0.08,
+        render_mode: Mesh3D(
+            primitive: Cube,
+            mesh_path: Some("assets/models/crystal_gem.obj"),
+        ),
+        blend_mode: AlphaBlend,
+        texture_path: None,
+    ),
+)

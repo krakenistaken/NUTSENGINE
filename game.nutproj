@@ -1,0 +1,10 @@
+(
+    product_name: "Nuts Adventure",
+    company_name: "NUTSSTUDIO",
+    version: "0.1.0",
+    startup_scene: "assets/scenes/default.nutscene",
+    window_width: 1280,
+    window_height: 720,
+    vsync: true,
+    target_platform: WindowsX64,
+)

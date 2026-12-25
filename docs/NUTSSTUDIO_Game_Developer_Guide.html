@@ -1,0 +1,1961 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NUTSSTUDIO Game Developer Guide</title>
+<style>
+  @page { size: 210mm 297mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1e293b;
+    background: #e5e7eb;
+    font-size: 9.8pt;
+    line-height: 1.48;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .sheet {
+    width: 210mm;
+    height: 297mm;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    margin: 0 auto;
+  }
+  .sheet:last-child { page-break-after: auto; }
+  .inner { padding: 15mm 17mm 17mm; height: 100%; position: relative; }
+  .topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 7.5pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #64748b;
+    border-bottom: 0.4mm solid #e2e8f0;
+    padding-bottom: 3mm;
+    margin-bottom: 6mm;
+  }
+  .topline strong { color: #0f172a; font-weight: 700; }
+  .topline .accent { color: #d97706; }
+  h1 {
+    font-family: "Segoe UI Semibold", "Segoe UI", Arial, sans-serif;
+    font-size: 22pt;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: #0f172a;
+    margin: 0 0 3mm;
+  }
+  h2 {
+    font-family: "Segoe UI Semibold", "Segoe UI", Arial, sans-serif;
+    font-size: 12.5pt;
+    letter-spacing: -0.01em;
+    color: #0f172a;
+    margin: 5mm 0 2mm;
+  }
+  h3 {
+    font-family: "Segoe UI Semibold", "Segoe UI", Arial, sans-serif;
+    font-size: 10.2pt;
+    color: #0f172a;
+    margin: 3.5mm 0 1.2mm;
+  }
+  p { margin: 0 0 2.4mm; }
+  .lead { font-size: 11pt; line-height: 1.55; color: #334155; }
+  .muted { color: #64748b; }
+  .small { font-size: 8.4pt; }
+  .tiny { font-size: 7.2pt; }
+  .accent { color: #d97706; }
+  .teal { color: #0f766e; }
+  .navy { color: #0f172a; }
+  .mono { font-family: Consolas, "Cascadia Mono", monospace; }
+  .page-number {
+    position: absolute;
+    right: 17mm;
+    bottom: 8mm;
+    font-size: 7.2pt;
+    letter-spacing: 0.08em;
+    color: #94a3b8;
+  }
+  .page-number strong { color: #475569; }
+  .rule { height: 0.35mm; background: #e2e8f0; margin: 4mm 0; }
+  .two-col { display: flex; gap: 8mm; align-items: flex-start; }
+  .two-col > * { min-width: 0; }
+  .col-52 { width: 52%; }
+  .col-48 { width: 48%; }
+  .col-55 { width: 55%; }
+  .col-45 { width: 45%; }
+  .col-60 { width: 60%; }
+  .col-40 { width: 40%; }
+
+  /* Cover */
+  .cover {
+    background:
+      radial-gradient(circle at 82% 16%, rgba(245, 158, 11, 0.24), transparent 34%),
+      radial-gradient(circle at 16% 86%, rgba(13, 148, 136, 0.20), transparent 38%),
+      linear-gradient(145deg, #0b1220 0%, #101b31 56%, #0c1728 100%);
+    color: #f8fafc;
+  }
+  .cover .grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    background-size: 13mm 13mm;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 78%);
+  }
+  .cover-inner {
+    position: relative;
+    padding: 22mm 22mm 18mm;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .brand-row { display: flex; align-items: center; gap: 5mm; }
+  .mark {
+    width: 14mm; height: 14mm;
+    border: 0.7mm solid #f59e0b;
+    border-radius: 4mm;
+    display: flex; align-items: center; justify-content: center;
+    color: #fbbf24;
+    font-family: "Segoe UI Semibold", Arial, sans-serif;
+    font-size: 19pt;
+    transform: rotate(45deg);
+    box-shadow: 0 0 0 2.5mm rgba(245, 158, 11, 0.08);
+  }
+  .mark span { transform: rotate(-45deg); display: block; }
+  .brand-text {
+    font-family: "Segoe UI Semibold", Arial, sans-serif;
+    font-size: 17pt;
+    letter-spacing: 0.10em;
+  }
+  .brand-text b { color: #fbbf24; }
+  .cover-kicker {
+    margin-top: 34mm;
+    color: #fbbf24;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-size: 8.5pt;
+    font-weight: 700;
+  }
+  .cover h1 {
+    color: #f8fafc;
+    font-size: 38pt;
+    line-height: 1.02;
+    margin: 5mm 0 5mm;
+    letter-spacing: -0.04em;
+  }
+  .cover h1 em { font-style: normal; color: #fbbf24; }
+  .cover-sub {
+    max-width: 132mm;
+    color: #cbd5e1;
+    font-size: 12pt;
+    line-height: 1.55;
+  }
+  .cover-meta {
+    margin-top: auto;
+    display: flex;
+    gap: 12mm;
+    padding-top: 10mm;
+    border-top: 0.35mm solid rgba(148, 163, 184, 0.30);
+  }
+  .cover-meta div { display: flex; flex-direction: column; gap: 1mm; }
+  .cover-meta span {
+    color: #94a3b8;
+    font-size: 7pt;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .cover-meta strong { color: #f1f5f9; font-size: 9.4pt; font-weight: 600; }
+  .cover-footer {
+    position: absolute;
+    left: 22mm; bottom: 10mm;
+    color: #64748b;
+    font-size: 7.2pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* cards and callouts */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+  .card {
+    background: #f8fafc;
+    border: 0.3mm solid #e2e8f0;
+    border-radius: 2mm;
+    padding: 3.6mm 4mm;
+    page-break-inside: avoid;
+  }
+  .card h3 { margin: 0 0 1.2mm; font-size: 9.7pt; }
+  .card p { margin: 0; font-size: 8.4pt; color: #475569; line-height: 1.42; }
+  .card .tag {
+    display: inline-block;
+    margin-bottom: 1.6mm;
+    padding: 0.5mm 1.6mm;
+    border-radius: 1mm;
+    background: #ecfdf5;
+    color: #0f766e;
+    font-size: 6.7pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .callout {
+    border-left: 1.2mm solid #f59e0b;
+    background: #fffbeb;
+    border-radius: 0 1.5mm 1.5mm 0;
+    padding: 3mm 4mm;
+    margin: 3.5mm 0;
+    page-break-inside: avoid;
+  }
+  .callout strong { color: #92400e; }
+  .callout.teal { border-left-color: #0d9488; background: #f0fdfa; }
+  .callout.teal strong { color: #0f766e; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* code */
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 2mm;
+    padding: 3.6mm 4mm;
+    margin: 2.2mm 0 3mm;
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 7.7pt;
+    line-height: 1.45;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+    page-break-inside: avoid;
+  }
+  code {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 0.92em;
+    color: #0f766e;
+    background: #f1f5f9;
+    padding: 0.2mm 1mm;
+    border-radius: 0.8mm;
+  }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+  .code-label {
+    display: inline-block;
+    margin-top: 2.5mm;
+    color: #64748b;
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+  }
+
+  /* tables */
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 3.5mm; page-break-inside: avoid; }
+  th {
+    text-align: left;
+    font-size: 7.4pt;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #475569;
+    background: #f1f5f9;
+    border-bottom: 0.35mm solid #cbd5e1;
+    padding: 2mm 2.2mm;
+  }
+  td {
+    font-size: 8.3pt;
+    line-height: 1.35;
+    border-bottom: 0.25mm solid #e2e8f0;
+    padding: 1.9mm 2.2mm;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  td.mono, th.mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.8pt; }
+  td strong { color: #0f172a; }
+  .compact td, .compact th { padding: 1.4mm 2mm; }
+  .compact td { font-size: 7.9pt; }
+  .tight td, .tight th { padding: 0.85mm 1.8mm; font-size: 7.3pt; line-height: 1.25; }
+  .tight td.mono, .tight th.mono { font-size: 7.2pt; }
+
+  /* lists */
+  ul, ol { margin: 1.5mm 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1.2mm; }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps li { position: relative; padding-left: 8mm; margin-bottom: 2.4mm; }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute; left: 0; top: 0.2mm;
+    width: 5.2mm; height: 5.2mm;
+    border-radius: 50%;
+    background: #0f172a;
+    color: #fbbf24;
+    font-size: 7.5pt;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li { padding-left: 6mm; position: relative; margin-bottom: 1.8mm; }
+  .checklist li::before {
+    content: "✓";
+    position: absolute; left: 0; top: 0;
+    color: #0d9488;
+    font-weight: 700;
+  }
+
+  /* diagram */
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 2mm;
+    margin: 3mm 0;
+  }
+  .flow-node {
+    flex: 1;
+    background: #f8fafc;
+    border: 0.3mm solid #cbd5e1;
+    border-radius: 1.5mm;
+    padding: 2.5mm 2.2mm;
+    text-align: center;
+    font-size: 7.3pt;
+    color: #475569;
+  }
+  .flow-node b { display: block; color: #0f172a; font-size: 8pt; margin-bottom: 0.7mm; }
+  .flow-node.hot { background: #fff7ed; border-color: #fdba74; }
+  .flow-node.hot b { color: #9a3412; }
+  .flow-arrow { display: flex; align-items: center; color: #94a3b8; font-size: 12pt; }
+
+  /* image */
+  .shot {
+    width: 100%;
+    display: block;
+    border: 0.3mm solid #cbd5e1;
+    border-radius: 1.5mm;
+    box-shadow: 0 2mm 6mm rgba(15, 23, 42, 0.12);
+  }
+  .caption {
+    margin-top: 1.5mm;
+    color: #64748b;
+    font-size: 7.2pt;
+    text-align: center;
+  }
+  .inspector-shot {
+    width: 100%;
+    display: block;
+    border: 0.3mm solid #cbd5e1;
+    border-radius: 1.5mm;
+  }
+
+  /* toc */
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; margin-top: 1mm; }
+  .toc-item { display: flex; align-items: baseline; gap: 2mm; padding: 0.15mm 0; line-height: 1.0; border-bottom: 0.25mm solid #e2e8f0; }
+  .toc-num { color: #d97706; font-weight: 700; font-size: 8pt; width: 6mm; }
+  .toc-title { color: #334155; font-size: 8.3pt; }
+  .toc-page { margin-left: auto; color: #94a3b8; font-size: 7.3pt; }
+
+  .kbd {
+    font-family: Consolas, monospace;
+    font-size: 0.9em;
+    background: #f1f5f9;
+    border: 0.2mm solid #cbd5e1;
+    border-bottom-width: 0.6mm;
+    border-radius: 0.8mm;
+    padding: 0.2mm 1.1mm;
+  }
+  .pill {
+    display: inline-block;
+    padding: 0.5mm 1.6mm;
+    border-radius: 3mm;
+    background: #e0f2fe;
+    color: #075985;
+    font-size: 7pt;
+    font-weight: 700;
+  }
+  .pill.amber { background: #fef3c7; color: #92400e; }
+  .pill.green { background: #dcfce7; color: #166534; }
+  .end-card {
+    margin-top: 7mm;
+    background: linear-gradient(135deg, #0f172a, #172554);
+    color: #e2e8f0;
+    border-radius: 3mm;
+    padding: 7mm;
+  }
+  .end-card h2 { color: #fbbf24; margin-top: 0; }
+  .end-card p { color: #cbd5e1; margin-bottom: 2mm; }
+  .end-card .mono { color: #fbbf24; }
+  .footer-note {
+    position: absolute;
+    left: 17mm;
+    bottom: 8mm;
+    color: #94a3b8;
+    font-size: 7pt;
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<section class="sheet cover">
+  <div class="grid-bg"></div>
+  <div class="cover-inner">
+    <div class="brand-row">
+      <div class="mark"><span>N</span></div>
+      <div class="brand-text">NUTS<b>STUDIO</b></div>
+    </div>
+
+    <div class="cover-kicker">Game Developer Guide</div>
+    <h1>Build games with<br><em>Rust + Lua.</em></h1>
+    <p class="cover-sub">
+      A practical introduction to the NUTSSTUDIO engine, its core mechanics,
+      Unity-style Rigidbody system, granular
+      graphics controls. Learn the editor workflow, write gameplay scripts,
+      and drive lighting settings from Lua at runtime.
+    </p>
+
+    <div class="cover-meta">
+      <div><span>Release</span><strong>3D SDF Terrain</strong></div>
+      <div><span>Focus</span><strong>Graphics</strong></div>
+      <div><span>Updated</span><strong>November 2026</strong></div>
+    </div>
+    <div class="cover-footer">NUTSSTUDIO ENGINE &nbsp;•&nbsp; 2D / 3D &nbsp;•&nbsp; wgpu &nbsp;•&nbsp; Lua 5.4</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 2 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>02 &nbsp;·&nbsp; Engine overview</span>
+    </div>
+
+    <h1>The engine in one minute</h1>
+    <p class="lead">
+      NUTSSTUDIO is a cross-platform 2D/3D game engine with its own editor.
+      The runtime is written in Rust; gameplay is written in sandboxed Lua 5.4.
+      You build scenes visually, attach components, and add behaviour with
+      scripts that can be hot-reloaded while the game is running.
+    </p>
+
+    <div class="cards" style="margin-top:4mm;">
+      <div class="card">
+        <span class="tag">Rendering</span>
+        <h3>wgpu + PBR</h3>
+        <p>HDR + ACES/Reinhard/None, granular shadows, specular IBL, sky, fog, 16 culled lights and render scaling.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Physics</span>
+        <h3>Deterministic rigid bodies</h3>
+        <p>Boxes and spheres, triggers, restitution/friction, 6-DOF constraints, CCD anti-tunneling, sleep/wake and contact lifecycles.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Scripting</span>
+        <h3>Lua gameplay</h3>
+        <p>Per-entity environments, a global <span class="mono">nuts</span> API, an object-oriented Rigidbody proxy, hot reload and multiple scripts per entity.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Assets</span>
+        <h3>Scenes, prefabs, materials</h3>
+        <p>RON scene and prefab files, <span class="mono">.nutmat</span> PBR assets with sphere previews, <span class="mono">.nutfx</span> particle effects and texture thumbnails.</p>
+      </div>
+      <div class="card">
+        <span class="tag">World building</span>
+        <h3>Editor + Play Mode</h3>
+        <p>Hierarchy, viewport gizmos, Inspector, Console, Lua tools, snapshot undo/redo and a Play/Pause/Step/Stop loop.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Shipping</span>
+        <h3>NutHub + player</h3>
+        <p>Create self-contained projects with frozen editor/player binaries, build and run, or use the headless player for automated checks.</p>
+      </div>
+    </div>
+
+    <h2>Project layout</h2>
+    <pre><code>&lt;project&gt;/
+  bin/nuts_editor.exe        frozen editor copy
+  bin/nuts_player.exe        frozen game runtime
+  assets/scenes/             .nutscene
+  assets/scripts/            .lua gameplay scripts
+  assets/materials/          .nutmat PBR materials
+  assets/models/             .obj / .fbx meshes
+  assets/textures/           .png images
+  assets/particles/          .nutfx effects
+  assets/editor_tools/       editor-only Lua tools
+  game.nutproj               manifest and startup scene</code></pre>
+
+    <h2>Contents</h2>
+    <div class="toc">
+      <div class="toc-item"><span class="toc-num">02</span><span class="toc-title">Engine overview</span><span class="toc-page">What you are working with</span></div>
+      <div class="toc-item"><span class="toc-num">03</span><span class="toc-title">Start here</span><span class="toc-page">Project → scene → play</span></div>
+      <div class="toc-item"><span class="toc-num">04</span><span class="toc-title">Scripting basics</span><span class="toc-page">Lifecycle and first script</span></div>
+      <div class="toc-item"><span class="toc-num">05</span><span class="toc-title">Keyboard &amp; mouse input</span><span class="toc-page">Keys, buttons, delta and wheel</span></div>
+      <div class="toc-item"><span class="toc-num">06</span><span class="toc-title">Rigidbody component</span><span class="toc-page">Setup and inspector</span></div>
+      <div class="toc-item"><span class="toc-num">07</span><span class="toc-title">Colliders in code</span><span class="toc-page">Contacts, casts and triggers</span></div>
+      <div class="toc-item"><span class="toc-num">08</span><span class="toc-title">Driving a Rigidbody</span><span class="toc-page">Forces, modes and methods</span></div>
+      <div class="toc-item"><span class="toc-num">09</span><span class="toc-title">Cookbook: movement</span><span class="toc-page">Characters and platforms</span></div>
+      <div class="toc-item"><span class="toc-num">10</span><span class="toc-title">Cookbook: impacts</span><span class="toc-page">Explosions and collisions</span></div>
+      <div class="toc-item"><span class="toc-num">11</span><span class="toc-title">API reference</span><span class="toc-page">Properties and methods</span></div>
+      <div class="toc-item"><span class="toc-num">12</span><span class="toc-title">Troubleshooting &amp; next steps</span><span class="toc-page">Fix, build and ship</span></div>
+      <div class="toc-item"><span class="toc-num">13</span><span class="toc-title">Graphics &amp; performance</span><span class="toc-page">Lighting, IBL, scaling</span></div>
+      <div class="toc-item"><span class="toc-num">14</span><span class="toc-title">Post-processing volumes</span><span class="toc-page">Global and local effects</span></div>
+      <div class="toc-item"><span class="toc-num">15</span><span class="toc-title">Selection &amp; asset workflows</span><span class="toc-page">Multi-select, shortcuts, drag</span></div>
+      <div class="toc-item"><span class="toc-num">16</span><span class="toc-title">GameObjects &amp; Lua references</span><span class="toc-page">Tags, layers and collision access</span></div>
+      <div class="toc-item"><span class="toc-num">17</span><span class="toc-title">Script variables, LookAt &amp; state</span><span class="toc-page">Inspector values, facing, enable</span></div>
+      <div class="toc-item"><span class="toc-num">18</span><span class="toc-title">FBX characters &amp; animation</span><span class="toc-page">Static models, rigs, takes</span></div>
+      <div class="toc-item"><span class="toc-num">19</span><span class="toc-title">Animation Editor</span><span class="toc-page">Bones, gizmos, dope sheet</span></div>
+      <div class="toc-item"><span class="toc-num">20</span><span class="toc-title">Default animation &amp; Lua control</span><span class="toc-page">Walk, attack, transitions</span></div>
+    </div>
+
+    <div class="page-number"><strong>02</strong> / 20</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 3 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>03 &nbsp;·&nbsp; Getting started</span>
+    </div>
+
+    <h1>Start here: from project to play</h1>
+    <p class="lead">
+      The fastest workflow is: open a project, create or select an entity,
+      add components in the Inspector, attach a Lua script, then press Play.
+    </p>
+
+    <img class="shot" src="images/editor-overview.png" alt="NUTSSTUDIO editor with Hierarchy, Scene Viewport, Inspector and Assets browser">
+    <div class="caption">The editor: Hierarchy + Scene Viewport on the left, Inspector on the right, Assets and tool tabs below.</div>
+
+    <div class="two-col" style="margin-top:4mm;">
+      <div class="col-52">
+        <h2>Your first five minutes</h2>
+        <ol class="steps">
+          <li><strong>Launch NUTSSTUDIO.</strong> Open NutHub and pick a project, or run the editor for the current engine repo.</li>
+          <li><strong>Open a scene.</strong> The starter scene contains a camera, ground, hero cube, badge and light.</li>
+          <li><strong>Add components.</strong> Select an entity, use <span class="mono">+ Add Component</span>, and add a <span class="mono">Rigid Body</span>, <span class="mono">Collider</span> and <span class="mono">Lua Script</span>.</li>
+          <li><strong>Write gameplay.</strong> Put scripts anywhere under <span class="mono">assets/</span> (for example <span class="mono">assets/scripts/</span>), choose the file in the Lua Script section, and save.</li>
+          <li><strong>Press Play.</strong> Use <span class="kbd">Play</span>, <span class="kbd">Step</span> and <span class="kbd">Stop</span>. Watch the Console for logs and errors.</li>
+        </ol>
+      </div>
+      <div class="col-48">
+        <h2>Editor panels</h2>
+        <table class="compact">
+          <tr><td><strong>Hierarchy</strong></td><td>Entities, parenting, create/duplicate/delete.</td></tr>
+          <tr><td><strong>Scene Viewport</strong></td><td>Select and transform, RMB fly, MMB orbit, scroll zoom, <span class="mono">2</span> for 2D view.</td></tr>
+          <tr><td><strong>Inspector</strong></td><td>Components, transforms, materials, scripts, physics.</td></tr>
+          <tr><td><strong>Assets</strong></td><td>Scenes, scripts, models, textures, materials, particles.</td></tr>
+          <tr><td><strong>Console</strong></td><td>Lua logs, errors, build results and reload messages.</td></tr>
+          <tr><td><strong>Tool tabs</strong></td><td>Editor-only Lua tools and the Lua Tool Studio.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout teal">
+      <p><strong>Good to know:</strong> Play Mode snapshots the scene. Stopping restores transforms, spawned objects and script changes. Save only when stopped; the editor protects the scene from accidental play-mode saves.</p>
+      <p><strong>Viewport:</strong> scroll zooms; hold RMB and scroll to change fly speed. Press <span class="mono">2</span> for 2D without framing the selection or Canvas; scroll out to inspect it.</p>
+    </div>
+
+    <div class="page-number"><strong>03</strong> / 20</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 4 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>04 &nbsp;·&nbsp; Scripting</span>
+    </div>
+
+    <h1>Scripting basics</h1>
+    <p class="lead">
+      Gameplay lives in ordinary <span class="mono">.lua</span> files under
+      <span class="mono">assets/scripts/</span>. A <span class="mono">LuaScript</span>
+      component binds a file to one entity. Add the component more than once to
+      stack independent scripts on the same entity.
+    </p>
+
+    <div class="flow">
+      <div class="flow-node"><b>on_start</b>runs once</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node hot"><b>on_fixed_update</b>queue forces</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><b>physics step</b>contacts</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><b>collisions</b>enter/stay/exit</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><b>on_update</b>frame logic</div>
+    </div>
+    <p class="small muted" style="margin-top:-1mm;">When a script file changes, the runtime reloads it in place and calls <span class="mono">on_reload</span> (or <span class="mono">on_start</span> if no reload hook exists).</p>
+
+    <div class="two-col">
+      <div class="col-55">
+        <div class="code-label">assets/scripts/spinner.lua</div>
+        <pre><code>local speed = 90.0
+
+function on_start(id)
+    nuts.log("Spinner started: " .. id)
+end
+
+function on_update(id, dt)
+    nuts.rotate(id, 0.0, speed * dt, 0.0)
+end
+
+function on_reload(id)
+    nuts.log("Spinner reloaded")
+end</code></pre>
+        <p class="small muted">Every hook receives the entity id. The environment also injects <span class="mono">self_id</span> and a bound <span class="mono">self</span> table.</p>
+      </div>
+      <div class="col-45">
+        <h2 style="margin-top:0;">Reading input</h2>
+        <pre><code>function on_update(id, dt)
+    local move = nuts.axis("A", "D")
+    local speed = 3.0
+
+    nuts.translate(
+        id,
+        move * speed * dt,
+        0.0,
+        0.0
+    )
+
+    if nuts.was_key_pressed("SPACE") then
+        nuts.log("Jump pressed")
+    end
+end</code></pre>
+        <p class="small muted"><span class="mono">nuts.axis</span> returns -1, 0 or 1. <span class="mono">was_key_pressed</span> is a one-frame edge.</p>
+      </div>
+    </div>
+
+    <h2>What is available from Lua?</h2>
+    <table class="compact">
+      <tr><th>Area</th><th>Examples</th></tr>
+      <tr><td><strong>Logging / lookup</strong></td><td><span class="mono">nuts.log</span>, <span class="mono">nuts.warn</span>, <span class="mono">nuts.find_entity</span>, <span class="mono">nuts.get_name</span></td></tr>
+      <tr><td><strong>Transform</strong></td><td><span class="mono">get_position</span>, <span class="mono">set_position</span>, <span class="mono">translate</span>, <span class="mono">get_rotation</span>, <span class="mono">rotate</span>, <span class="mono">get_scale</span></td></tr>
+      <tr><td><strong>Appearance &amp; assets</strong></td><td><span class="mono">set_color</span>, <span class="mono">set_visible</span>, <span class="mono">set_texture</span>, <span class="mono">set_normal_map</span>, <span class="mono">set_mesh</span></td></tr>
+      <tr><td><strong>Lifetime</strong></td><td><span class="mono">spawn_primitive</span>, <span class="mono">spawn_model</span>, <span class="mono">spawn_empty</span>, <span class="mono">despawn</span></td></tr>
+      <tr><td><strong>Physics</strong></td><td><span class="mono">get_rigidbody</span>, <span class="mono">add_force</span>, <span class="mono">add_explosion_force</span>, <span class="mono">move_position</span>, <span class="mono">raycast</span></td></tr>
+      <tr><td><strong>Input &amp; time</strong></td><td><span class="mono">is_key_down</span>, <span class="mono">was_key_pressed</span>, <span class="mono">was_key_released</span>, <span class="mono">axis</span>, mouse buttons, mouse delta/wheel, <span class="mono">elapsed_time</span></td></tr>
+    </table>
+
+    <h2>Collision callbacks</h2>
+    <table class="compact tight" style="margin-bottom:1mm;">
+      <tr><th>Callback</th><th>Arguments</th></tr>
+      <tr><td class="mono">on_collision</td><td>self, other, nx, ny, nz, is_trigger</td></tr>
+      <tr><td class="mono">on_collision_enter</td><td>self, other, nx, ny, nz, impulse</td></tr>
+      <tr><td class="mono">on_collision_stay</td><td>self, other, nx, ny, nz, impulse</td></tr>
+      <tr><td class="mono">on_collision_exit</td><td>self, other</td></tr>
+      <tr><td class="mono">on_trigger_enter</td><td>self, other</td></tr>
+      <tr><td class="mono">on_trigger_stay</td><td>self, other</td></tr>
+      <tr><td class="mono">on_trigger_exit</td><td>self, other</td></tr>
+    </table>
+
+    <div class="page-number"><strong>04</strong> / 20</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 5 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>05 &nbsp;·&nbsp; Input</span>
+    </div>
+
+    <h1>Keyboard &amp; mouse input</h1>
+    <p class="lead">
+      Read input through the global <span class="mono">nuts</span> table inside
+      <span class="mono">on_update</span>. Keyboard keys are case-insensitive,
+      mouse buttons accept strings or <span class="mono">MouseButton</span>
+      constants, and one-frame edge flags reset automatically after the frame.
+    </p>
+
+    <div class="two-col">
+      <div class="col-52">
+        <h2 style="margin-top:0;">Keyboard</h2>
+        <pre><code>function on_update(id, dt)
+    local move = nuts.axis("A", "D")
+    nuts.translate(
+        id, move * 4.0 * dt, 0.0, 0.0
+    )
+
+    if nuts.was_key_pressed("SPACE") then
+        nuts.log("jump")
+    end
+
+    if nuts.was_key_released("SPACE") then
+        nuts.log("released")
+    end
+end</code></pre>
+        <p class="small muted">Use <span class="mono">nuts.is_key_down</span> for held keys, <span class="mono">was_key_pressed</span> / <span class="mono">was_key_released</span> for one-frame edges, and <span class="mono">axis</span> for opposing keys. Common names include <span class="mono">W A S D</span>, <span class="mono">SPACE</span>, <span class="mono">SHIFT</span>, <span class="mono">CONTROL</span>, <span class="mono">ESCAPE</span>, <span class="mono">UP DOWN LEFT RIGHT</span> and <span class="mono">F1</span>.</p>
+      </div>
+      <div class="col-48">
+        <h2 style="margin-top:0;">Mouse</h2>
+        <pre><code>function on_update(id, dt)
+    local dx, dy = nuts.get_mouse_delta()
+    nuts.rotate(id, 0.0, dx * 0.12, 0.0)
+
+    if nuts.was_mouse_button_pressed(
+        MouseButton.Left
+    ) then
+        nuts.log("fire")
+    end
+
+    local wx, wy = nuts.get_mouse_wheel()
+    if wy ~= 0.0 then
+        nuts.log("zoom " .. wy)
+    end
+end</code></pre>
+        <p class="small muted">Buttons are <span class="mono">MouseButton.Left</span>, <span class="mono">Right</span>, <span class="mono">Middle</span>, <span class="mono">Back</span> and <span class="mono">Forward</span>. Strings such as <span class="mono">"left"</span> also work. Mouse delta is the movement since the previous frame.</p>
+      </div>
+    </div>
+
+    <h2>Input API</h2>
+    <table class="compact tight">
+      <tr><th style="width:43%;">Call</th><th>Result / use</th></tr>
+      <tr><td><span class="mono">is_key_down(key)</span></td><td>True while the key is held.</td></tr>
+      <tr><td><span class="mono">was_key_pressed(key)</span></td><td>True for the frame the key went down.</td></tr>
+      <tr><td><span class="mono">was_key_released(key)</span></td><td>True for the frame the key went up.</td></tr>
+      <tr><td><span class="mono">axis(negative, positive)</span></td><td><span class="mono">-1</span>, <span class="mono">0</span> or <span class="mono">1</span>; both held cancels.</td></tr>
+      <tr><td><span class="mono">is_mouse_button_down(button)</span></td><td>True while the mouse button is held.</td></tr>
+      <tr><td><span class="mono">was_mouse_button_pressed(button)</span></td><td>True for the frame the button went down.</td></tr>
+      <tr><td><span class="mono">was_mouse_button_released(button)</span></td><td>True for the frame the button went up.</td></tr>
+      <tr><td><span class="mono">get_mouse_delta()</span></td><td>Returns <span class="mono">dx, dy</span> movement since the previous frame.</td></tr>
+      <tr><td><span class="mono">get_mouse_wheel()</span></td><td>Returns <span class="mono">x, y</span> wheel movement for this frame.</td></tr>
+    </table>
+
+    <div class="callout teal">
+      <p><strong>Frame edges:</strong> use <span class="mono">on_update</span> for presses, releases, mouse delta and wheel input. In <span class="mono">on_fixed_update</span>, read held keys with <span class="mono">is_key_down</span> or <span class="mono">axis</span>; the <span class="mono">was_*</span> flags and mouse movement reset every rendered frame. Losing window focus clears held keys and buttons.</p>
+    </div>
+
+    <div class="page-number"><strong>05</strong> / 20</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 6 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>06 &nbsp;·&nbsp; Rigidbody component</span>
+    </div>
+
+    <h1>The Rigidbody component</h1>
+    <p class="lead">
+      A Rigidbody is the physical body: mass, velocity, gravity, damping,
+      constraints and collision response. A Collider defines its shape. You
+      usually need both before physics can push anything around.
+    </p>
+
+    <div class="two-col">
+      <div class="col-52">
+        <h2 style="margin-top:0;">Setup checklist</h2>
+        <ul class="checklist">
+          <li>Select the entity in the Hierarchy.</li>
+          <li>Use <span class="mono">+ Add Component → Rigid Body</span>.</li>
+          <li>Add <span class="mono">+ Add Component → Collider</span> and choose Box or Sphere.</li>
+          <li>Pick a Body Type: <span class="mono">Dynamic</span> for simulated objects, <span class="mono">Kinematic</span> for script-driven objects.</li>
+          <li>Add a <span class="mono">Lua Script</span> if the body should be driven by code.</li>
+        </ul>
+
+        <h3>Body types</h3>
+        <table class="compact">
+          <tr><th>Type</th><th>Behaviour</th></tr>
+          <tr><td><strong>Dynamic</strong></td><td>Gravity, forces, contacts and impulses. The default for props, characters and debris.</td></tr>
+          <tr><td><strong>Kinematic</strong></td><td>Moves by velocity or <span class="mono">MovePosition</span>/<span class="mono">MoveRotation</span>; pushes dynamic bodies without being pushed back.</td></tr>
+          <tr><td><strong>Static</strong></td><td>Never moves and has infinite mass. Use for floors, walls and level geometry.</td></tr>
+        </table>
+      </div>
+      <div class="col-48">
+        <img class="inspector-shot" src="images/rigidbody-inspector.png" alt="Rigid Body Inspector with body type, damping, interpolation, collision detection and constraints">
+        <div class="caption">Rigid Body Inspector: body, damping, collision mode and 6-DOF constraints.</div>
+      </div>
+    </div>
+
+    <h2>What the Inspector controls</h2>
+    <table class="compact">
+      <tr><th style="width:31%;">Field</th><th>What it does</th></tr>
+      <tr><td><strong>Mass</strong></td><td>Resistance to force. Impulses are divided by mass; heavier bodies accelerate more slowly.</td></tr>
+      <tr><td><strong>Use Gravity / Gravity Scale</strong></td><td>Toggle world gravity per body and scale its effect. Gravity is <span class="mono">(0, -9.81, 0)</span> by default.</td></tr>
+      <tr><td><strong>Linear / Angular Damping</strong></td><td>Unity-style drag applied every fixed step. Linear damping slows translation; angular slows spin.</td></tr>
+      <tr><td><strong>Restitution / Friction</strong></td><td>Bounciness and surface response used when contacts are resolved.</td></tr>
+      <tr><td><strong>Interpolate / Collision Detection</strong></td><td>Presentation interpolation mode and Discrete/Continuous CCD setting. Use Continuous for fast projectiles.</td></tr>
+      <tr><td><strong>Constraints</strong></td><td>Freeze Position X/Y/Z and Freeze Rotation X/Y/Z independently. <span class="mono">lock_z</span> is the legacy 2D shortcut.</td></tr>
+      <tr><td><strong>Advanced</strong></td><td>Awake/Sleeping state, Wake Up/Sleep, automatic COM and inertia tensor, velocity limits, sleep threshold and Detect Collisions.</td></tr>
+    </table>
+
+    <div class="callout">
+      <p><strong>Physics rule:</strong> apply forces from <span class="mono">on_fixed_update</span>, not <span class="mono">on_update</span>. The fixed callback runs immediately before the physics step, so queued forces are integrated in the same tick. <span class="mono">on_update</span> is for visuals, input edges and non-physics logic.</p>
+    </div>
+
+    <div class="page-number"><strong>06</strong> / 20</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 6 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>07 &nbsp;·&nbsp; Colliders in code</span>
+    </div>
+
+    <h1>Using the Collider in Code</h1>
+    <p class="lead">
+      A Collider added in the Inspector is already part of the scene. The physics
+      step reads it every fixed tick, so you do not need to fetch or register it
+      before bodies can collide. Scripts use it through callbacks, casts and the
+      collider helpers.
+    </p>
+
+    <div class="two-col">
+      <div class="col-52">
+        <h2 style="margin-top:0;">1. React to contacts</h2>
+        <p>Put the script on the entity whose collider you want to observe. Both entities need colliders. The normal points away from the entity running the callback.</p>
+        <pre><code>function on_collision_enter(
+    self_id, other_id, nx, ny, nz, impulse
+)
+    if impulse &gt; 4.0 then
+        nuts.log("Hard hit: " .. other_id)
+    end
+end
+
+function on_trigger_enter(self_id, other_id)
+    if nuts.get_name(other_id) == "Pickup" then
+        nuts.despawn(other_id)
+    end
+end</code></pre>
+        <p class="small muted">Use <span class="mono">on_collision_enter</span>, <span class="mono">_stay</span> and <span class="mono">_exit</span> for solid contacts; use <span class="mono">on_trigger_*</span> when the collider's <span class="mono">Is Trigger</span> box is checked. Exit callbacks receive only the two entity ids.</p>
+      </div>
+      <div class="col-48">
+        <h2 style="margin-top:0;">2. Query the shape</h2>
+        <pre><code>-- Requires a Rigid Body.
+local rb = self:GetRigidbody()
+local hit = rb:SweepTest(0.0, -1.0, 0.0, 1.2)
+if hit then
+    nuts.log("Ground: " .. hit.entity_id)
+end
+
+-- Any collider along a ray:
+local id, dist, x, y, z = nuts.raycast(
+    0.0, 5.0, 0.0,
+    0.0, -1.0, 0.0,
+    50.0
+)</code></pre>
+        <p class="small muted"><span class="mono">SweepTest</span> casts this entity's collider; <span class="mono">nuts.raycast</span> hits any scene collider, including colliders without a Rigidbody.</p>
+
+        <h2>3. Change it at runtime</h2>
+        <pre><code>-- Half extents / radius:
+nuts.add_box_collider(id, 1.0, 0.5, 1.0)
+nuts.add_sphere_collider(id, 0.75)
+
+-- Optional trigger flag:
+nuts.add_box_collider(id, 2.0, 1.0, 2.0, true)</code></pre>
+      </div>
+    </div>
+
+    <h2>Which API should I use?</h2>
+    <table class="compact tight">
+      <tr><th style="width:35%;">Goal</th><th>Use</th></tr>
+      <tr><td>Push, block or bounce</td><td>Collider + Rigidbody. No collision code is required.</td></tr>
+      <tr><td>Detect a solid contact</td><td><span class="mono">on_collision_enter / _stay / _exit</span></td></tr>
+      <tr><td>Detect an overlap volume</td><td><span class="mono">Is Trigger</span> + <span class="mono">on_trigger_enter / _stay / _exit</span></td></tr>
+      <tr><td>Probe ground or walls</td><td><span class="mono">rb:SweepTest(...)</span> or <span class="mono">nuts.raycast(...)</span></td></tr>
+      <tr><td>Add or replace a shape</td><td><span class="mono">nuts.add_box_collider</span> / <span class="mono">add_sphere_collider</span></td></tr>
+    </table>
+
+    <div class="callout teal">
+      <p><strong>No Collider getter:</strong> Lua exposes the Rigidbody proxy, not a mutable Collider component. To change shape or trigger state at runtime, call <span class="mono">nuts.add_box_collider</span> or <span class="mono">nuts.add_sphere_collider</span> again; it replaces the existing collider and keeps its offset.</p>
+    </div>
+
+    <div class="page-number"><strong>07</strong> / 20</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 7 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>08 &nbsp;·&nbsp; Rigidbody scripting</span>
+    </div>
+
+    <h1>Driving a Rigidbody from Lua</h1>
+    <p class="lead">
+      Every Rigidbody has an object-oriented proxy. Use it for readable
+      gameplay code: set properties directly, call methods with
+      <span class="mono">:</span>, and choose a ForceMode for each operation.
+    </p>
+
+    <div class="two-col">
+      <div class="col-52">
+        <div class="code-label">Getting the proxy</div>
+        <pre><code>-- Inside an entity script:
+local rb = self:GetRigidbody()
+
+-- Anywhere, by entity id:
+local rb = nuts.get_rigidbody(id)
+
+-- Long-form equivalent:
+local rb = self:GetComponent("Rigidbody")</code></pre>
+        <p class="small muted">PascalCase and snake_case names both work: <span class="mono">AddForce</span>/<span class="mono">add_force</span>, <span class="mono">linearVelocity</span>/<span class="mono">linear_velocity</span>.</p>
+      </div>
+      <div class="col-48">
+        <div class="code-label">Live properties</div>
+        <pre><code>rb.velocity = { x = 0, y = 4, z = 0 }
+rb.mass = 2.0
+rb.useGravity = true
+rb.gravityScale = 1.0
+rb.linearDamping = 0.1
+rb.angularDamping = 0.2
+rb.isKinematic = false
+rb.constraints = RigidbodyConstraints.FreezeRotationY
+rb.collisionDetectionMode =
+    CollisionDetectionMode.Continuous</code></pre>
+      </div>
+    </div>
+
+    <h2>The four ForceModes</h2>
+    <table>
+      <tr><th style="width:22%;">Mode</th><th style="width:43%;">Effect</th><th>Use it for</th></tr>
+      <tr><td><strong>Force</strong></td><td>Continuous force: <span class="mono">Δv = F / mass · dt</span></td><td>Thrusters, wind, motors and sustained movement.</td></tr>
+      <tr><td><strong>Acceleration</strong></td><td>Continuous acceleration: <span class="mono">Δv = F · dt</span>, mass ignored</td><td>Character movement that should feel the same at any mass.</td></tr>
+      <tr><td><strong>Impulse</strong></td><td>Instant change: <span class="mono">Δv = F / mass</span></td><td>Hits, kicks, explosions and one-shot pushes.</td></tr>
+      <tr><td><strong>VelocityChange</strong></td><td>Instant change: <span class="mono">Δv = F</span>, mass ignored</td><td>Jumps, dashes and exact scripted speeds.</td></tr>
+    </table>
+
+    <h2>Core methods</h2>
+    <div class="two-col">
+      <div class="col-55">
+        <pre><code>rb:AddForce(x, y, z, mode)
+rb:AddRelativeForce(x, y, z, mode)
+rb:AddTorque(x, y, z, mode)
+rb:AddRelativeTorque(x, y, z, mode)
+rb:AddForceAtPosition(
+    fx, fy, fz, px, py, pz, mode
+)
+rb:AddExplosionForce(
+    force, x, y, z, radius,
+    upwards_modifier, mode
+)
+rb:MovePosition(x, y, z)
+rb:MoveRotation(x, y, z)</code></pre>
+      </div>
+      <div class="col-45">
+        <pre><code>rb:GetPointVelocity(x, y, z)
+    -> vx, vy, vz
+rb:GetRelativePointVelocity(x, y, z)
+    -> vx, vy, vz
+
+rb:SweepTest(dx, dy, dz, max_distance)
+    -> { entity_id, distance,
+         point, normal } | nil
+
+rb:Sleep()
+rb:WakeUp()
+rb:IsSleeping() -> bool
+
+rb:ResetCenterOfMass()
+rb:ResetInertiaTensor()</code></pre>
+      </div>
+    </div>
+
+    <p class="small muted">Force vectors accept either <span class="mono">(x, y, z)</span> or a table such as <span class="mono">{ x = 0, y = 10, z = 0 }</span>. Modes accept the <span class="mono">ForceMode.*</span> constants or integers <span class="mono">0..3</span>. The flat API mirrors these operations under <span class="mono">nuts.*</span>; see page 11.</p>
+
+    <div class="page-number"><strong>08</strong> / 20</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 7 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>09 &nbsp;·&nbsp; Cookbook: movement</span>
+    </div>
+
+    <h1>Cookbook I — movement</h1>
+    <p class="lead">
+      These examples assume the entity already has a Rigid Body and a Collider,
+      and the Rigid Body is <span class="mono">Dynamic</span> unless noted.
+    </p>
+
+    <h2>1. A dynamic character with jump</h2>
+    <p>Use <span class="mono">Acceleration</span> for horizontal movement so mass does not change the feel, and a <span class="mono">VelocityChange</span> jump so the launch height is predictable. Ground detection uses <span class="mono">SweepTest</span>.</p>
+    <pre><code>local rb
+
+function on_start(id)
+    rb = self:GetRigidbody()
+    rb.freezeRotation = true
+end
+
+function on_fixed_update(id, dt)
+    local move = nuts.axis("A", "D")
+    rb:AddForce(
+        move * 20.0, 0.0, 0.0,
+        ForceMode.Acceleration
+    )
+
+    local ground = rb:SweepTest(0.0, -1.0, 0.0, 0.65)
+    if ground and nuts.was_key_pressed("SPACE") then
+        rb:AddForce(
+            0.0, 7.0, 0.0,
+            ForceMode.VelocityChange
+        )
+    end
+end</code></pre>
+    <p class="small muted">Tune <span class="mono">20.0</span> for acceleration, <span class="mono">7.0</span> for jump height and <span class="mono">0.65</span> for the ground probe. A capsule is not built in yet; use a Box or Sphere collider.</p>
+
+    <div class="rule"></div>
+
+    <h2>2. A kinematic moving platform</h2>
+    <p>Set the platform's Body Type to <span class="mono">Kinematic</span>. <span class="mono">MovePosition</span> sets a target for the next physics step; the body still pushes dynamic objects while moving.</p>
+    <div class="two-col">
+      <div class="col-55">
+        <pre><code>local rb
+local origin
+local elapsed = 0.0
+
+function on_start(id)
+    rb = self:GetRigidbody()
+    origin = rb.position
+end
+
+function on_fixed_update(id, dt)
+    elapsed = elapsed + dt
+
+    rb:MovePosition(
+        origin.x,
+        origin.y + math.sin(elapsed * 2.0) * 0.75,
+        origin.z
+    )
+end</code></pre>
+      </div>
+      <div class="col-45">
+        <div class="callout teal" style="margin-top:0;">
+          <p><strong>Platform tips</strong></p>
+          <ul class="small" style="margin-bottom:0;">
+            <li>Use a Box collider that matches the visual mesh.</li>
+            <li>Keep the platform Kinematic, not Static, when it should move.</li>
+            <li>For elevators, replace the sine with a target height and an easing function.</li>
+            <li>Use <span class="mono">MoveRotation</span> for rotating platforms.</li>
+            <li>Do not teleport with <span class="mono">set_position</span>; use <span class="mono">MovePosition</span> for contacts.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-number"><strong>09</strong> / 20</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 8 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>10 &nbsp;·&nbsp; Cookbook: impacts</span>
+    </div>
+
+    <h1>Cookbook II — impacts &amp; queries</h1>
+
+    <h2>1. Explosion shockwave</h2>
+    <p><span class="mono">AddExplosionForce</span> pushes a body away from an origin, fades with distance, and adds an upward bias. The body is outside the radius when the distance is greater than <span class="mono">radius</span>.</p>
+    <pre><code>function on_fixed_update(id, dt)
+    if not nuts.was_key_pressed("E") then
+        return
+    end
+
+    local x, y, z = nuts.get_position(id)
+
+    nuts.add_explosion_force(
+        id,
+        18.0,          -- force
+        x, y - 0.5, z, -- explosion origin
+        8.0,           -- radius
+        0.4,           -- upwards modifier
+        ForceMode.Impulse
+    )
+end</code></pre>
+
+    <h2>2. React to collisions</h2>
+    <p>The legacy <span class="mono">on_collision</span> still fires for Enter and Stay. The granular callbacks give you an explicit lifecycle and an impulse value for non-trigger contacts.</p>
+    <pre><code>function on_collision_enter(
+    self_id, other_id, nx, ny, nz, impulse
+)
+    if impulse &gt; 4.0 then
+        nuts.log("Hard impact with " .. other_id)
+    end
+end
+
+function on_collision_exit(self_id, other_id)
+    nuts.log("Separated from " .. other_id)
+end</code></pre>
+
+    <h3>3. Sweep for ground or walls</h3>
+    <pre><code>local hit = rb:SweepTest(0.0, -1.0, 0.0, 0.8)
+if hit then
+    nuts.log("Ground: " .. hit.entity_id)
+    -- hit.distance, hit.point and hit.normal
+    -- are available on the returned table
+end</code></pre>
+    <p class="small muted" style="margin-top:-1mm;">SweepTest does not move the body. It is ideal for ground checks, wall probes and simple AI line-of-sight. The full collision callback table is on page 4.</p>
+
+    <div class="callout">
+      <p><strong>Impulse scale:</strong> the impulse passed to collision callbacks is an approximate normal-impact magnitude. For gameplay thresholds, prototype a value that feels right for your scene rather than treating it as a universal physical unit.</p>
+    </div>
+
+    <div class="page-number"><strong>10</strong> / 20</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 9 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>11 &nbsp;·&nbsp; API reference</span>
+    </div>
+
+    <h1>Rigidbody API reference</h1>
+    <p class="lead">Use the proxy for gameplay. Names are accepted in PascalCase and snake_case; the table shows the shortest common form.</p>
+
+    <h2>Properties</h2>
+    <div class="two-col">
+      <div class="col-55">
+        <table class="compact">
+          <tr><th>Property</th><th>Type / notes</th></tr>
+          <tr><td><span class="mono">velocity</span>, <span class="mono">linearVelocity</span></td><td>Vec3 table; write to set linear velocity</td></tr>
+          <tr><td><span class="mono">angularVelocity</span></td><td>Vec3 table in degrees/second</td></tr>
+          <tr><td><span class="mono">position</span>, <span class="mono">rotation</span></td><td>Vec3 table; writes the transform</td></tr>
+          <tr><td><span class="mono">mass</span></td><td>f32; must be greater than zero</td></tr>
+          <tr><td><span class="mono">drag</span>, <span class="mono">linearDamping</span></td><td>f32; linear damping</td></tr>
+          <tr><td><span class="mono">angularDrag</span>, <span class="mono">angularDamping</span></td><td>f32; angular damping</td></tr>
+          <tr><td><span class="mono">useGravity</span></td><td>bool</td></tr>
+          <tr><td><span class="mono">gravityScale</span></td><td>f32</td></tr>
+          <tr><td><span class="mono">isKinematic</span></td><td>bool; syncs Body Type</td></tr>
+          <tr><td><span class="mono">freezeRotation</span></td><td>bool; shortcut for all rotation axes</td></tr>
+        </table>
+      </div>
+      <div class="col-45">
+        <table class="compact">
+          <tr><th>Property</th><th>Type / notes</th></tr>
+          <tr><td><span class="mono">constraints</span></td><td>u32 bitmask</td></tr>
+          <tr><td><span class="mono">collisionDetectionMode</span></td><td>string; Continuous for fast bodies</td></tr>
+          <tr><td><span class="mono">interpolation</span></td><td>string; None / Interpolate / Extrapolate</td></tr>
+          <tr><td><span class="mono">centerOfMass</span></td><td>Vec3; local space</td></tr>
+          <tr><td><span class="mono">worldCenterOfMass</span></td><td>Vec3; read-only</td></tr>
+          <tr><td><span class="mono">inertiaTensor</span></td><td>Vec3</td></tr>
+          <tr><td><span class="mono">maxLinearVelocity</span></td><td>f32</td></tr>
+          <tr><td><span class="mono">maxAngularVelocity</span></td><td>f32, degrees/second</td></tr>
+          <tr><td><span class="mono">maxDepenetrationVelocity</span></td><td>f32</td></tr>
+          <tr><td><span class="mono">sleepThreshold</span></td><td>f32</td></tr>
+          <tr><td><span class="mono">detectCollisions</span></td><td>bool</td></tr>
+          <tr><td><span class="mono">isSleeping</span></td><td>bool; read-only</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <h2>Methods and flat API</h2>
+    <div class="two-col">
+      <div class="col-55">
+        <table class="compact">
+          <tr><th>Proxy method</th><th>Purpose</th></tr>
+          <tr><td><span class="mono">AddForce / add_force</span></td><td>Continuous or instant linear force</td></tr>
+          <tr><td><span class="mono">AddRelativeForce</span></td><td>Force in local space</td></tr>
+          <tr><td><span class="mono">AddTorque / AddRelativeTorque</span></td><td>Angular force</td></tr>
+          <tr><td><span class="mono">AddForceAtPosition</span></td><td>Force plus off-center torque</td></tr>
+          <tr><td><span class="mono">AddExplosionForce</span></td><td>Radial force with upward bias</td></tr>
+          <tr><td><span class="mono">MovePosition / MoveRotation</span></td><td>Target-based motion</td></tr>
+          <tr><td><span class="mono">SweepTest</span></td><td>Cast the collider; returns hit info</td></tr>
+          <tr><td><span class="mono">Sleep / WakeUp / IsSleeping</span></td><td>Sleep control</td></tr>
+          <tr><td><span class="mono">ResetCenterOfMass / ResetInertiaTensor</span></td><td>Reset automatic physical data</td></tr>
+        </table>
+      </div>
+      <div class="col-45">
+        <div class="code-label">Flat helpers</div>
+        <pre><code>nuts.get_rigidbody(id)
+nuts.add_force(id, x, y, z, mode)
+nuts.add_relative_force(...)
+nuts.add_torque(...)
+nuts.add_force_at_position(...)
+nuts.add_explosion_force(...)
+nuts.move_position(id, x, y, z)
+nuts.move_rotation(id, x, y, z)
+nuts.set_damping(id, linear, angular)
+nuts.set_constraints(id, bits)
+nuts.set_collision_detection_mode(...)
+
+-- Existing helpers remain available:
+nuts.get_velocity / set_velocity
+nuts.apply_impulse</code></pre>
+      </div>
+    </div>
+
+    <p class="small muted" style="margin-top:2mm;">Force modes accept <span class="mono">ForceMode.Force</span>, <span class="mono">Acceleration</span>, <span class="mono">Impulse</span> and <span class="mono">VelocityChange</span>, or integers <span class="mono">0..3</span>.</p>
+
+    <div class="page-number"><strong>11</strong> / 20</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 10 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>12 &nbsp;·&nbsp; Troubleshooting &amp; next steps</span>
+    </div>
+
+    <h1>When physics does not behave</h1>
+    <table class="compact">
+      <tr><th style="width:32%;">Symptom</th><th>Check or fix</th></tr>
+      <tr><td><strong>Body falls through the floor</strong></td><td>Add a Collider to the floor and to the moving body. For very fast objects, set <span class="mono">Collision Detection</span> to Continuous.</td></tr>
+      <tr><td><strong>Body never moves</strong></td><td>It may be Static or Kinematic. Check Body Type, constraints, and that forces run in <span class="mono">on_fixed_update</span>.</td></tr>
+      <tr><td><strong>Jump height changes with mass</strong></td><td>Use <span class="mono">ForceMode.VelocityChange</span> for jumps, or compensate for mass explicitly.</td></tr>
+      <tr><td><strong>Object jitters on the floor</strong></td><td>Increase linear/angular damping slightly, reduce restitution, and make sure collider sizes match the visual mesh.</td></tr>
+      <tr><td><strong>Script does not run</strong></td><td>Check that the Lua Script component is enabled and points to an existing file. Read the Console error; fix and save to hot-reload.</td></tr>
+      <tr><td><strong>Platform does not carry the player</strong></td><td>Make the platform Kinematic and move it with <span class="mono">MovePosition</span>; do not teleport it with <span class="mono">set_position</span>.</td></tr>
+      <tr><td><strong>Collision callback missing</strong></td><td>At least one collider must be a trigger for trigger callbacks; otherwise use collision callbacks. Both entities need colliders.</td></tr>
+    </table>
+
+    <div class="two-col" style="margin-top:5mm;">
+      <div class="col-52">
+        <h2>Build and run</h2>
+        <ul class="small">
+          <li><strong>NutHub</strong> creates self-contained projects and freezes the editor/player binaries.</li>
+          <li><strong>File → Build &amp; Run</strong> exports a game bundle and launches the player.</li>
+          <li><strong>Headless verification:</strong> <span class="mono">nuts_player --headless --frames 60</span>.</li>
+          <li><strong>From source:</strong> run the commands below.</li>
+        </ul>
+        <pre><code>cargo run -p nuts_editor
+cargo run -p nuts_player</code></pre>
+        <h2>Good habits</h2>
+        <ul class="small">
+          <li>Keep one responsibility per script; stack multiple Lua Script components instead of one giant file.</li>
+          <li>Use <span class="mono">on_fixed_update</span> for forces and <span class="mono">on_update</span> for camera/visual logic.</li>
+          <li>Put tunable values at the top of the script and expose them as locals.</li>
+          <li>Test with Step when debugging deterministic physics.</li>
+        </ul>
+      </div>
+      <div class="col-48">
+        <div class="callout" style="margin-top:0;">
+          <p><strong>What this guide covers next</strong></p>
+          <p class="small">Future revisions can add dedicated chapters for materials and lighting, particle effects, prefabs, the asset pipeline, the standalone build system, Lua editor tools and advanced physics recipes.</p>
+        </div>
+        <div class="end-card">
+          <h2>Make something<br>that moves.</h2>
+          <p>Start with one cube, one collider, one script and one force. Then iterate in Play Mode.</p>
+          <p class="mono">nuts.log("Hello, NUTSSTUDIO.")</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">NUTSSTUDIO Game Developer Guide &nbsp;·&nbsp; 3D SDF Terrain &nbsp;·&nbsp; November 2026</div>
+    <div class="page-number"><strong>12</strong> / 20</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 13 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>13 &nbsp;/&nbsp; Graphics &amp; performance</span>
+    </div>
+
+    <h1>Granular lighting and graphics</h1>
+    <p class="lead">
+      Every lighting, shadow, IBL and performance control is independent. Tune it
+      in the Inspector when no entity is selected, or read and write the same
+      fields from Lua at runtime. Presets only fill the controls with a starting
+      point; nothing is locked.
+    </p>
+
+    <div class="two-col" style="margin-top:3mm;">
+      <div class="col-52">
+        <h2 style="margin-top:0;">Environment &amp; Graphics Inspector</h2>
+        <ol class="steps">
+          <li>Deselect everything, or choose <strong>View &gt; Lighting &amp; Graphics Settings</strong>.</li>
+          <li>Use <strong>Low / Medium / High / Ultra</strong> only as starting points.</li>
+          <li>Override any slider or dropdown afterward; every field remains editable.</li>
+          <li>Save the scene. The standalone player reads the same <span class="mono">.nutscene</span>.</li>
+        </ol>
+        <h2>Shadows and light budget</h2>
+        <ul class="small">
+          <li><strong>Shadow Distance</strong> 5-250 m, <strong>Shadow Resolution</strong> 512/1024/2048/4096, and filter Hard, Medium Poisson or Soft PCF.</li>
+          <li>Depth bias and normal bias are independent. Shadows fade out at the edge of the configured distance.</li>
+          <li><strong>Max Active Real-Time Lights</strong> 0-16; point/spot lights are frustum-culled, distance-faded and chosen by camera importance.</li>
+          <li>Directional lights are always prioritized.</li>
+        </ul>
+      </div>
+
+      <div class="col-48">
+        <h2 style="margin-top:0;">Sky, IBL, scaling and color</h2>
+        <ul class="small">
+          <li>Procedural sky zenith/horizon/ground colors and sun disk size.</li>
+          <li>Ambient intensity and analytical specular IBL on the existing normal-mapped PBR surfaces.</li>
+          <li><strong>3D Render Scale</strong> 0.50-1.00 renders the world at lower resolution while screen-space UI stays full-resolution.</li>
+          <li>Detail/foliage distance multiplier, ACES/Reinhard/None tonemapping, exposure, contrast and saturation.</li>
+          <li>Optional distance fog with color and density.</li>
+        </ul>
+        <h2>Lua runtime control</h2>
+        <pre><code>QualitySettings.shadowDistance = 35.0
+QualitySettings.shadowResolution = 2048
+QualitySettings.shadowFilter = "SoftPcf"
+QualitySettings.maxActiveLights = 6
+QualitySettings.renderScale = 0.85
+QualitySettings.iblReflections = true
+QualitySettings.tonemapping = "AcesFilmic"
+
+QualitySettings:ApplyPreset("High")
+QualitySettings.shadowDistance = 35.0  -- override preset
+QualitySettings:SaveUserSettings("saves/graphics.ron")</code></pre>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:2mm;">
+      <p><strong>Runtime helpers:</strong> <span class="mono">nuts.set_shadow_distance</span>, <span class="mono">nuts.set_shadow_resolution</span>, <span class="mono">nuts.set_shadow_filter</span>, <span class="mono">nuts.set_max_active_lights</span>, <span class="mono">nuts.set_render_scale</span>, <span class="mono">nuts.set_detail_distance_multiplier</span>, <span class="mono">nuts.set_ibl_reflections</span>, <span class="mono">nuts.set_tonemapping</span> and <span class="mono">nuts.set_color_grading</span> mirror the proxy. Settings persist as pretty RON.</p>
+    </div>
+
+    <div class="callout teal" style="margin-top:2mm;">
+      <p><strong>3D SDF Terrain:</strong> <span class="mono">+ Create &gt; 3D Sculpt Terrain</span> spawns a sparse signed-distance volume. Choose Add, Carve, Smooth, Flatten, Pinch, Grab, Paint or Scatter in the Terrain Inspector and sculpt with LMB; hold Shift to invert Add/Carve. The brush gallery includes procedural shapes plus New Brush PNG masks, which are embedded in the scene. X, Y and Z checkboxes constrain Add/Build displacement to that world axis; with all three unchecked the brush builds along the surface normal. Terrain SDFs use a three-voxel narrow band, so sculpting reacts the same near the ground and high in the air. Add/Carve sweep a rate-limited 3D capsule while LMB is held. Their target uses bounded smooth-min/max, so the shaft cannot balloon or form rings. Holding still advances the capsule at a gentle normal speed; dragging projects pointer motion onto the stroke plane instead of raycasting fresh clay, so the brush cannot climb its own mesh or shoot toward the camera. Grab/Move holds the clicked region until release. Brush Size controls the capsule radius. The Build Smoothing slider relaxes the finished path. Watertight isosurfaces merge arches and pillars. Layer controls cover albedo/normal maps, tint, PBR values and triplanar UV scale.</p>
+    </div>
+
+    <div class="page-number"><strong>13</strong> / 20</div>
+  </div>
+</section>
+<!-- ============================== PAGE 14 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>14 &nbsp;·&nbsp; Post-processing volumes</span>
+    </div>
+
+    <h1>Post-processing volumes</h1>
+    <p class="lead">
+      Add cinematic color and light effects without touching scene materials.
+      Use a global volume for the whole scene, or a local volume to shape the
+      effect around a room, corridor or trigger area.
+    </p>
+
+    <img class="shot" src="images/post-volume.png" alt="Local Post Processing Volume with its cyan box and effect inspector" style="width:60%; margin:0 auto;">
+    <div class="caption">A local Post Processing Volume. The cyan box is the affected area; the Inspector contains the effect stack.</div>
+
+    <div class="two-col" style="margin-top:3mm;">
+      <div class="col-52">
+        <h2 style="margin-top:0;">Create and place a volume</h2>
+        <ol class="steps">
+          <li>Open <span class="mono">+ Create</span> in the Hierarchy.</li>
+          <li>Choose <strong>+ Post Processing Volume</strong> for a local area, or <strong>+ Global Post Processing Volume</strong> for the whole scene.</li>
+          <li>Select the volume and enable effects in the Inspector.</li>
+          <li>For a local volume, move or scale the entity, or edit <strong>Box Size</strong>, until the cyan wireframe surrounds the area.</li>
+        </ol>
+        <p>
+          A local volume only contributes while the camera is inside its box.
+          When several volumes are active, enabled effects are layered by
+          <strong>Priority</strong>; higher priority wins for each effect.
+          A local volume with only Vignette enabled therefore keeps a global
+          Bloom and adds the vignette.
+        </p>
+        <p class="small muted">
+          The volume area is rotated and scaled by the entity Transform. Use
+          <span class="mono">W</span> to move and <span class="mono">R</span> to
+          scale it, or type exact dimensions in Box Size.
+        </p>
+      </div>
+
+      <div class="col-48">
+        <h2 style="margin-top:0;">Effect stack</h2>
+        <table class="compact tight">
+          <tr><th style="width:41%;">Effect</th><th>Use it for</th></tr>
+          <tr><td><strong>Bloom</strong></td><td>Glow around lights, emissive signs and highlights.</td></tr>
+          <tr><td><strong>Vignette</strong></td><td>Darkened edges for focus or a cinematic frame.</td></tr>
+          <tr><td><strong>Color Grading</strong></td><td>Saturation, contrast and brightness.</td></tr>
+          <tr><td><strong>Chromatic Aberration</strong></td><td>Subtle lens-like RGB separation.</td></tr>
+          <tr><td><strong>Film Grain</strong></td><td>Animated texture for a film or retro look.</td></tr>
+        </table>
+        <h2>Starter recipe</h2>
+        <ul class="small">
+          <li><strong>Global:</strong> Bloom enabled, intensity 0.7, threshold 1.2, soft knee 0.5.</li>
+          <li><strong>Interior volume:</strong> Vignette 0.35 and Color Grading contrast 1.15, priority 1.</li>
+          <li>Keep Bloom radius modest for readable text and UI.</li>
+          <li>Use local volumes around windows, tunnels and boss rooms instead of changing global exposure.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:2mm;">
+      <p><strong>Order of operations:</strong> Scene HDR lighting -&gt; environment exposure and ACES/Reinhard/None tonemapping -&gt; contrast/saturation -&gt; active volume effects -&gt; screen-space UI. UI is deliberately composited after post-processing so buttons and text stay crisp and readable. Environment and volume settings are saved in the <span class="mono">.nutscene</span> and used by the standalone player.</p>
+    </div>
+
+    <div class="page-number"><strong>14</strong> / 20</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 15 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>15 &nbsp;·&nbsp; Selection &amp; asset workflows</span>
+    </div>
+
+    <h1>Select more, move faster</h1>
+    <p class="lead">
+      The Hierarchy supports multi-selection, and the same clipboard shortcuts
+      work across the Hierarchy, Assets browser and Scene Viewport. Gizmos move,
+      rotate or scale every selected object, and assets can be dragged directly
+      onto any folder in the Assets folder tree.
+    </p>
+
+    <img class="shot" src="images/selection-shortcuts.png" alt="Five selected entities in the Hierarchy with multi-selection outlines" style="width:64%; margin:0 auto;">
+    <div class="caption">Shift-click selects a contiguous block. Ctrl-click adds or removes one entity.</div>
+
+    <div class="two-col" style="margin-top:3mm;">
+      <div class="col-52">
+        <h2 style="margin-top:0;">Hierarchy selection</h2>
+        <table class="compact tight">
+          <tr><th style="width:35%;">Input</th><th>Result</th></tr>
+          <tr><td><strong>Click</strong></td><td>Select one entity.</td></tr>
+          <tr><td><strong>Ctrl + Click</strong></td><td>Add or remove one entity from the selection.</td></tr>
+          <tr><td><strong>Shift + Click</strong></td><td>Select every visible Hierarchy row from the anchor to the clicked row.</td></tr>
+          <tr><td><strong>Double-click</strong></td><td>Select and frame the entity.</td></tr>
+          <tr><td><strong>F / Focus</strong></td><td>Fit the selected object and its children on screen; right-click a Hierarchy row and choose <strong>Focus (F)</strong>.</td></tr>
+          <tr><td><strong>Move / Rotate / Scale</strong></td><td>Drag a gizmo handle to transform every selected root around the active entity.</td></tr>
+        </table>
+        <p class="small">
+          Selected meshes receive selection boxes in the Scene View. The
+          Inspector shows the last selected entity and reports the total count;
+          bulk delete and copy operate on all selected roots.
+        </p>
+
+        <h2>Clipboard shortcuts</h2>
+        <table class="compact tight">
+          <tr><td><strong>Ctrl + C</strong></td><td>Copy entities or the selected asset.</td></tr>
+          <tr><td><strong>Ctrl + V</strong></td><td>Paste entities or duplicate the copied asset into the current folder.</td></tr>
+          <tr><td><strong>Delete</strong></td><td>Delete the selected entities or request deletion of the selected asset.</td></tr>
+        </table>
+      </div>
+
+      <div class="col-48">
+        <h2 style="margin-top:0;">Where shortcuts apply</h2>
+        <p class="small">
+          Shortcuts follow the last editor panel you clicked:
+          <strong>Hierarchy</strong>, <strong>Assets</strong> or
+          <strong>Scene Viewport</strong>. They are ignored while a text field
+          is being edited, so rename and search fields keep normal text editing.
+        </p>
+        <p class="small muted">
+          Ctrl+V in the Hierarchy pastes as a sibling of the selected entity.
+          Right-click an entity for <strong>Paste as Child</strong>. Asset paste
+          creates a copy in the currently open folder; Delete asks for
+          confirmation before removing files.
+        </p>
+
+        <h2>Drag assets into folders</h2>
+        <ol class="steps">
+          <li>Open the Assets tab.</li>
+          <li>Press and drag any asset or folder tile from the grid.</li>
+          <li>Drop it onto a folder row in the left folder tree.</li>
+          <li>The asset moves into that folder and the catalog refreshes.</li>
+        </ol>
+        <p class="small">
+          The target folder highlights while dragging. Folders move as a unit,
+          and a folder cannot be dropped inside itself or one of its descendants.
+        </p>
+
+        <div class="callout" style="margin-top:3mm;">
+          <p><strong>Tip:</strong> use Ctrl-click to build a set of props across
+          different parents, then Ctrl+C and Ctrl+V to duplicate the whole set
+          in one operation. Duplicates are selected automatically.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-number"><strong>15</strong> / 20</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 16 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>16 &nbsp;&middot;&nbsp; GameObjects &amp; Lua references</span>
+    </div>
+
+    <h1>GameObjects, tags and Lua</h1>
+    <p class="lead">
+      Every entity is a GameObject. Give it a tag and layer in the Inspector,
+      reference other GameObjects by name, and inspect the object that caused a
+      collision directly from Lua.
+    </p>
+
+    <div class="two-col">
+      <div class="col-48">
+        <h2 style="margin-top:0;">Tag and layer</h2>
+        <p class="small">
+          Select an entity and use the <strong>Tag</strong> and
+          <strong>Layer</strong> lists directly below its name. Both lists end
+          with <strong>+ Create New...</strong>, which adds a scene tag or
+          layer and assigns it immediately. The built-in tags include
+          <code>Untagged</code>, <code>Player</code>, <code>Enemy</code>,
+          <code>MainCamera</code>, <code>Respawn</code> and <code>Finish</code>;
+          layers include <code>Default</code>, <code>UI</code>,
+          <code>Player</code> and <code>Enemy</code>. Custom values are saved in
+          the scene and shared by the Inspector and Lua.
+        </p>
+        <pre><code>local target = GameObject.Find("Door")
+if target:CompareTag("Player") then
+  target:SetLayer("Enemy")
+end</code></pre>
+
+        <h2>Find a GameObject</h2>
+        <p class="small">
+          <code>GameObject.Find("PlayerTarget")</code> returns the entity with
+          that exact scene name, or <code>nil</code> when it does not exist.
+          <code>GameObject.FindWithTag("Player")</code> finds the first entity
+          with a matching tag. Store the result in a local variable, then use
+          its transform and components.
+        </p>
+        <pre><code>local target = GameObject.Find("PlayerTarget")
+local body = target:GetComponent("Rigidbody")
+target.transform.position = {x=0,y=1,z=0}
+nuts.log(target.name, target.tag, target.layer)</code></pre>
+      </div>
+
+      <div class="col-52">
+        <h2 style="margin-top:0;">Look up, compare, access</h2>
+        <pre><code>local door = GameObject.Find("Door")
+local player = GameObject.FindWithTag("Player")
+local other = nuts.get_gameobject(other_id)
+print(door.id, door.name, door.tag, door.layer)
+print(player:CompareTag("Player"))
+print(other:IsLayer("Enemy"))</code></pre>
+        <p class="small">
+          <code>GetComponent("Transform")</code> and
+          <code>GetComponent("Rigidbody")</code> return live proxies. UI
+          components return their specialized proxies. Other components return a
+          table with <code>entity_id</code> and <code>type</code>; pass that id
+          to the matching <code>nuts.get_*</code> / <code>nuts.set_*</code> API.
+        </p>
+
+        <h2>Collision callbacks</h2>
+        <p class="small">
+          The collided GameObject is the final callback argument. The numeric
+          <code>other_id</code> is still supplied, so older scripts keep working.
+        </p>
+        <pre><code>function on_collision_enter(self_id, other_id,
+                            nx, ny, nz, impulse, other)
+  if other and other:CompareTag("Player") then
+    nuts.log("Player hit " .. self.gameobject.name)
+  end
+end</code></pre>
+        <p class="small muted">
+          Trigger and exit callbacks receive the same final <code>other</code>
+          GameObject. Flat helpers <code>nuts.get_tag</code>,
+          <code>nuts.get_layer</code>, <code>nuts.compare_tag</code> and
+          <code>nuts.compare_layer</code> are also available.
+        </p>
+
+        <h2>Scripts anywhere</h2>
+        <p class="small">
+          The Lua Script file picker recursively scans the whole
+          <code>assets/</code> tree, so scripts can live beside scenes, models or
+          in custom folders such as <code>assets/gameplay/</code>. New projects
+          start with an empty scene and no default asset subfolders; add a
+          camera, light, ground and scripts only when you need them.
+        </p>
+      </div>
+    </div>
+
+    <img class="shot" src="images/tags-layers.png" alt="Tag and Layer lists under the entity name in the Inspector" style="width:48%; margin:4mm auto 0;">
+    <div class="caption">Tag and Layer sit under the entity name; the last row of each list creates a new scene value.</div>
+
+    <div class="page-number"><strong>16</strong> / 20</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 17 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>17 &nbsp;&middot;&nbsp; Script variables, LookAt &amp; state</span>
+    </div>
+
+    <h1>Script variables, LookAt and state</h1>
+    <p class="lead">
+      Declare editable values in a script's <code>public</code> table. They
+      appear in the Lua Script Inspector, including GameObject and component
+      references that you assign by dragging from the Hierarchy.
+    </p>
+
+    <div class="two-col" style="margin-top:3mm;">
+      <div class="col-52">
+        <h2 style="margin-top:0;">Public variables</h2>
+        <pre><code>public = {
+    speed = 5.0,                       -- float
+    count = 3,                         -- int
+    label = "Hero",                    -- string
+    active = true,                     -- bool
+    target = { type = "GameObject" },
+    body = { type = "Rigidbody" },
+}</code></pre>
+        <p class="small">
+          Use the values as <code>public.speed</code>,
+          <code>public.label</code> and so on. Strings and numbers use text
+          fields, booleans use checkboxes, and GameObject/component slots show
+          the assigned entity. The Inspector updates when the script file
+          changes. Drag an entity from the Hierarchy onto a GameObject slot to
+          assign it. For a component slot, the dropped entity must have that
+          component; otherwise the drop is ignored.
+        </p>
+
+        <h2>Attach scripts</h2>
+        <p class="small">
+          Drag a <code>.lua</code> asset from the Assets browser onto the Lua
+          Script component header to attach or replace its script. The component
+          no longer embeds a script editor; edit the script as an asset. Dropping
+          a different script clears its previous public-variable values.
+        </p>
+
+        <h2>Enable / disable</h2>
+        <p class="small">
+          The checkbox beside the entity name toggles the GameObject. Disabled
+          objects disappear from the viewport, stop being picked, and do not
+          run physics, particles or Lua. Children inherit the disabled state
+          from their parent.
+        </p>
+        <pre><code>local door = GameObject.Find("Door")
+
+door:SetEnabled(false)        -- this object only
+door:SetEnabled(false, true)  -- include descendants
+nuts.set_enabled(door.id, true)
+print(door.activeSelf, door.activeInHierarchy)</code></pre>
+      </div>
+
+      <div class="col-48">
+        <h2 style="margin-top:0;">LookAt</h2>
+        <p class="small">
+          <code>LookAt</code> rotates an entity so its local <code>-Z</code>
+          axis faces the target. It accepts a GameObject, a Transform, or a
+          world-space <code>{x, y, z}</code> table. Parented entities are handled
+          with their parent's rotation.
+        </p>
+        <pre><code>local target = GameObject.Find("PlayerTarget")
+local look = target.transform
+
+self.gameobject.transform:LookAt(look)
+self.gameobject:LookAt(target)
+self:LookAt(target)
+nuts.look_at(self_id, target)</code></pre>
+        <p class="small muted">
+          All four forms above do the same thing. A target at the same position
+          as the entity leaves its rotation unchanged.
+        </p>
+
+        <div class="callout teal" style="margin-top:3mm;">
+          <p><strong>Typical use:</strong> keep a GameObject public field for
+          the player, then call
+          <code>guard:LookAt(player)</code> from <code>on_update</code>.</p>
+        </div>
+
+        <h2>Track a target</h2>
+        <pre><code>local target
+
+function on_start(id)
+    target = GameObject.Find("PlayerTarget")
+end
+
+function on_update(id, dt)
+    if target then
+        self.gameobject:LookAt(target)
+    end
+end</code></pre>
+      </div>
+    </div>
+
+    <div class="page-number"><strong>17</strong> / 20</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 18 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>18 &nbsp;&middot;&nbsp; FBX characters &amp; animation</span>
+    </div>
+
+    <h1>FBX characters and animation</h1>
+    <p class="lead">
+      Import static or rigged FBX files from the Assets browser. Static files
+      become normal 3D models; rigged files become reusable <code>.nutchar</code>
+      characters with skeletons, skinning and animation takes.
+    </p>
+
+    <img class="shot" src="images/character-inspector.png" alt="Character and Animations Inspector with skeleton bones in the viewport" style="width:44%; margin:2mm auto 0;">
+    <div class="caption">A spawned character with its Animation inspector and X-Ray bone helpers.</div>
+
+    <div class="two-col" style="margin-top:3mm;">
+      <div class="col-52">
+        <h2 style="margin-top:0;">Import routing</h2>
+        <table class="compact tight">
+          <tr><th>FBX contents</th><th>Result</th></tr>
+          <tr><td>Geometry + material, no rig</td><td><code>.fbx</code> 3D model + <code>.nutmat</code></td></tr>
+          <tr><td>LimbNode bones + Skin clusters</td><td><code>.nutchar</code> character + <code>.nutmat</code> + animation takes</td></tr>
+        </table>
+        <p class="small">
+          Every import creates <code>assets/materials/&lt;stem&gt;.nutmat</code>
+          from the FBX diffuse color, specular/shininess and texture properties.
+          Drag a static model into the viewport to spawn a Mesh Renderer with
+          that material linked. Drag a <code>.nutchar</code> to spawn a Character
+          entity.
+        </p>
+
+        <h2>Starter content</h2>
+        <p class="small">
+          The repository includes <code>ancient_obelisk.fbx</code> as a static
+          example and <code>cyber_bot.fbx</code> with six bones and the
+          <code>Idle</code> and <code>Walk</code> takes. Their imported
+          <code>.nutmat</code>, <code>.nutchar</code> and skeleton data are ready
+          to inspect and spawn.
+        </p>
+      </div>
+
+      <div class="col-48">
+        <h2 style="margin-top:0;">Character Inspector</h2>
+        <p class="small">
+          Select a character in the Assets browser or a Character entity in the
+          Hierarchy. The <strong>Character &amp; Animations</strong> section
+          shows the asset path, material picker and every take as
+          <strong>#0 Idle</strong>, <strong>#1 Walk</strong> and so on.
+        </p>
+        <ul class="steps compact-list">
+          <li>Click a take to make it active.</li>
+          <li>Edit its name inline to persist the rename.</li>
+          <li>Use <strong>+ Add Empty</strong>, <strong>Duplicate</strong> or <strong>Delete</strong> to manage takes.</li>
+          <li>Use <strong>Default Animation on Play</strong>, <strong>Preview / Play in Scene</strong>, <strong>Loop</strong> and <strong>Speed</strong>. See page 20 for the default workflow and a walk/attack script.</li>
+        </ul>
+        <p class="small">
+          Rig import preserves FBX local TRS, joint PreRotation/PostRotation,
+          rotation order and pivots. Those static rotations are baked into the
+          bind pose and every animation key, so detailed humanoid rigs keep
+          their authored orientation. Only translation, rotation and scale
+          curves are read; unrelated animated properties such as handle IDs are
+          ignored. FBX centimeter scenes are converted to meters using
+          <code>UnitScaleFactor</code>, so a 185 cm character imports at 1.85
+          scene units.
+        </p>
+
+        <div class="callout teal" style="margin-top:2mm;">
+          <p><strong>GPU skinning:</strong> four influences per vertex, rest
+          meshes uploaded once, bone palettes streamed per frame, and shared
+          <code>Arc&lt;CharacterAsset&gt;</code> caching. No per-frame
+          <code>.nutchar</code> parsing or GPU buffer rebuilding.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-number"><strong>18</strong> / 20</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 19 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>19 &nbsp;&middot;&nbsp; Animation Editor</span>
+    </div>
+
+    <h1>Animation Editor</h1>
+    <p class="lead">
+      The Animation Editor is a dedicated dock tab for posing characters and
+      authoring animation takes. Its viewport is isolated from the scene: only
+      the active character, its rig and the selected-bone gizmo are rendered.
+    </p>
+
+    <img class="shot" src="images/animation-editor.png" alt="Animation Editor with character, bone hierarchy, gizmo and dope sheet" style="width:57%; margin:3mm auto 0;">
+    <div class="caption">The isolated rig viewport, bone sidebar, timeline ruler and per-bone key diamonds.</div>
+
+    <div class="two-col" style="margin-top:3mm;">
+      <div class="col-48">
+        <h2 style="margin-top:0;">Open and select</h2>
+        <p class="small">
+          Open the tab from <strong>View &gt; Animation Editor</strong>,
+          <strong>Tools &gt; Animation Editor</strong>, or the
+          <strong>Open in Animation Editor</strong> button on a
+          <code>.nutchar</code> asset or Character entity. The Character
+          selector lists every character in the project.
+        </p>
+        <p class="small">
+          Pick a clip from the clip selector, rename it inline, or use
+          <strong>+ New Empty Animation</strong>, <strong>Duplicate Clip</strong>
+          and <strong>Delete Clip</strong> to manage takes.
+        </p>
+
+        <h2>Bone hierarchy</h2>
+        <p class="small">
+          Click a bone in the hierarchy or directly in the 3D viewport. The
+          selected joint is outlined in gold; unselected bones stay cyan.
+          Position, rotation and scale DragValues below the tree edit the
+          working local pose immediately. The collapsible
+          <strong>All Bone Transforms</strong> table shows editable TRS values
+          for every bone in the rig.
+        </p>
+        <p class="small">
+          <strong>Show Mesh</strong> and <strong>Hide/Show Rig</strong> toggle
+          the deformed character and the X-Ray rig overlay. Green rings mark
+          bones that have a key at the current time.
+        </p>
+      </div>
+
+      <div class="col-52">
+        <h2 style="margin-top:0;">Posing and viewport</h2>
+        <p class="small">
+          Choose <strong>Select</strong>, <strong>Move</strong>,
+          <strong>Rotate</strong> or <strong>Scale</strong> and drag the axis
+          gizmo at the selected bone. The mesh deforms live on the GPU from the
+          cached rest mesh and shared character asset; scrubbing does not
+          allocate character buffers or touch the <code>.nutchar</code> file
+          until an edit is saved.
+        </p>
+        <ul class="steps compact-list">
+          <li><strong>RMB</strong> orbit, <strong>MMB</strong> or <strong>Shift+RMB</strong> pan, scroll zoom.</li>
+          <li><strong>F</strong> frames the character in the isolated viewport.</li>
+          <li><strong>Q / W / E / R</strong> switch Select, Move, Rotate and Scale.</li>
+          <li><strong>K</strong> keys the selected bone, or all bones when none is selected.</li>
+        </ul>
+
+        <h2>Dope sheet and playback</h2>
+        <p class="small">
+          Scrub the ruler or timeline to resample the working pose. Each row
+          shows one bone and diamonds mark its keys. Click a diamond to select
+          the key and jump to its time; drag it left or right to re-time it.
+        </p>
+        <p class="small">
+          Use <strong>Play / Pause</strong>, <strong>Stop</strong> and
+          <strong>Loop</strong> for preview. <strong>Space</strong> toggles
+          playback. <strong>K</strong> inserts or updates a key at the playhead;
+          <strong>Delete</strong> or <strong>Backspace</strong> removes the
+          selected key. <strong>Ctrl+Z</strong> and
+          <strong>Ctrl+Shift+Z</strong> undo and redo pose edits, keyframes,
+          clip operations and timing changes. Every edit saves the
+          <code>.nutchar</code> file.
+        </p>
+
+        <div class="callout teal" style="margin-top:2mm;">
+          <p><strong>Pose workflow:</strong> scrub to a time, pick a bone, pose
+          it with W/E/R, then press K. The diamond appears on that bone's row.
+          Green rings identify keyed bones at the current timestamp.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-number"><strong>19</strong> / 20</div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 20 ============================== -->
+<section class="sheet">
+  <div class="inner">
+    <div class="topline">
+      <span><strong>NUTSSTUDIO</strong> <span class="accent">/</span> Game Developer Guide</span>
+      <span>20 &nbsp;&middot;&nbsp; Default animation &amp; Lua control</span>
+    </div>
+
+    <h1>Default animation and Lua control</h1>
+    <p class="lead">
+      Choose which take owns a character when gameplay begins, then switch
+      between locomotion and one-shot actions by name. The engine crossfades
+      poses and automatically resumes the previous looping take after an attack.
+    </p>
+
+    <div class="two-col" style="margin-top:3mm;">
+      <div class="col-45">
+        <h2 style="margin-top:0;">Set the default take</h2>
+        <ol class="steps compact-list">
+          <li>Import a rigged FBX and drag its <code>.nutchar</code> into the scene, or select an existing Character entity.</li>
+          <li>Open the <strong>Character &amp; Animations</strong> section in the Inspector.</li>
+          <li><strong>Click the take</strong> that should play when gameplay begins (for example <strong>Idle</strong>). The highlighted take becomes the character's default.</li>
+          <li>Keep <strong>Default Animation on Play</strong> checked. Uncheck it for characters that should stay on their bind pose until a script starts a take.</li>
+          <li>Save the scene, then press <strong>Play</strong> or run the project player. The default take starts automatically before Lua receives <code>on_start</code>.</li>
+        </ol>
+        <p class="small muted">
+          The default is a per-scene character setting: select the Character
+          entity in the Hierarchy, not only the <code>.nutchar</code> asset,
+          before choosing the take.
+        </p>
+
+        <table class="compact tight" style="margin-top:2mm;">
+          <tr><th>Take</th><th>Used for</th><th>Loop</th></tr>
+          <tr><td class="mono">Idle</td><td>Default / standing</td><td>Yes</td></tr>
+          <tr><td class="mono">Walk</td><td>Holding W</td><td>Yes</td></tr>
+          <tr><td class="mono">Attack</td><td>Left-click once</td><td>No</td></tr>
+        </table>
+        <p class="small muted" style="margin-bottom:0;">
+          Edit mode normally shows the bind pose. <strong>Preview / Play in
+          Scene</strong> is an editor-only toggle; it does not replace the
+          default-on-play take.
+        </p>
+      </div>
+
+      <div class="col-55">
+        <h2 style="margin-top:0;">Walk while W is held, attack on click</h2>
+        <p class="small">
+          Attach this script to the Character entity. It uses the take names
+          shown above; replace them with the names in
+          <span class="mono">nuts.get_animation_names(id)</span> if yours differ.
+        </p>
+        <div class="code-label" style="margin-top:0;">Example character script</div>
+<pre style="margin-top:1mm; font-size:7.2pt;"><code>local walking = false
+
+local function play(id, name, fade, loop)
+    local index = nuts.play_animation(id, name, fade, loop)
+    if index &lt; 0 then
+        nuts.warn("Animation not found: " .. name)
+    end
+end
+
+function on_update(id, dt)
+    local wants_walk = nuts.is_key_down("W")
+
+    if wants_walk ~= walking then
+        walking = wants_walk
+        play(id, walking and "Walk" or "Idle", 0.20, true)
+    end
+
+    if nuts.was_mouse_button_pressed("left") then
+        -- One-shot Attack; Walk/Idle resumes automatically.
+        play(id, "Attack", 0.12, false)
+    end
+end</code></pre>
+      </div>
+    </div>
+
+    <div class="callout teal" style="margin-top:2mm;">
+      <p><strong>How the transitions work:</strong> pressing W crossfades to
+      <span class="mono">Walk</span>; releasing W crossfades to
+      <span class="mono">Idle</span>. A left-click crossfades to one-shot
+      <span class="mono">Attack</span> (<span class="mono">loop = false</span>).
+      When the attack reaches its final key, the engine remembers the previous
+      looping take and crossfades back to it using the same transition time.
+      No completion handler is required.</p>
+    </div>
+    <p class="small muted" style="margin-bottom:0;">
+      API: <span class="mono">nuts.play_animation(id, name_or_index,
+      transition_seconds?, loop?)</span> returns the zero-based clip index or
+      <span class="mono">-1</span>. Also available as
+      <span class="mono">nuts.playanimation</span> and
+      <span class="mono">gameObject:PlayAnimation(name_or_index, transition?, loop?)</span>.
+      Names are case-insensitive.
+    </p>
+
+    <div class="page-number"><strong>20</strong> / 20</div>
+  </div>
+</section>
+
+</body>
+</html>

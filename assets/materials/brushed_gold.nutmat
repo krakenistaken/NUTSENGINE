@@ -1,0 +1,17 @@
+(
+    name: "Brushed Gold",
+    shading_model: PbrLit,
+    alpha_mode: Opaque,
+    base_color: (1.0, 0.8, 0.32, 1.0),
+    albedo_texture: None,
+    normal_map: None,
+    normal_strength: 1.0,
+    metallic: 0.92,
+    smoothness: 0.85,
+    reflectance: 0.9,
+    emission_enabled: false,
+    emission_color: (1.0, 1.0, 1.0),
+    emission_intensity: 1.0,
+    uv_tiling: (1.0, 1.0),
+    uv_offset: (0.0, 0.0),
+)

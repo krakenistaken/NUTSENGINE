@@ -1,0 +1,18 @@
+(
+    name: "Cyber Bot",
+    shading_model: PbrLit,
+    alpha_mode: Opaque,
+    base_color: (0.12, 0.55, 0.85, 1.0),
+    albedo_texture: None,
+    normal_map: None,
+    normal_strength: 1.0,
+    metallic: 0.20583333,
+    smoothness: 0.78,
+    reflectance: 0.8233333,
+    emission_enabled: true,
+    emission_color: (0.02, 0.18, 0.3),
+    emission_intensity: 1.0,
+    uv_tiling: (1.0, 1.0),
+    uv_offset: (0.0, 0.0),
+    double_sided: false,
+)

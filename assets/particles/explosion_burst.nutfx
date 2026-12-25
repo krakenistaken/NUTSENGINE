@@ -1,0 +1,94 @@
+(
+    main: (
+        duration: 2.0,
+        looping: false,
+        prewarm: false,
+        start_delay: 0.0,
+        start_lifetime: (
+            min: 0.5,
+            max: 1.4,
+        ),
+        start_speed: (
+            min: 4.0,
+            max: 9.5,
+        ),
+        start_size: (
+            min: 0.3,
+            max: 0.8,
+        ),
+        start_rotation_deg: (
+            min: 0.0,
+            max: 360.0,
+        ),
+        angular_velocity_deg: (
+            min: -90.0,
+            max: 90.0,
+        ),
+        start_color_a: (1.0, 1.0, 0.95, 1.0),
+        start_color_b: (1.0, 0.9, 0.7, 1.0),
+        gravity_modifier: 0.45,
+        simulation_space: World,
+        simulation_speed: 1.0,
+        max_particles: 500,
+        play_on_awake: true,
+    ),
+    emission: (
+        enabled: true,
+        rate_over_time: 0.0,
+        rate_over_distance: 0.0,
+        bursts: [
+            (
+                time: 0.0,
+                count_min: 120,
+                count_max: 120,
+                cycles: 1,
+                interval: 0.0,
+                probability: 1.0,
+            ),
+        ],
+    ),
+    shape: (
+        shape: Sphere(
+            radius: 0.35,
+            shell_thickness: 0.8,
+        ),
+        randomize_direction: 0.85,
+    ),
+    velocity: (
+        enabled: true,
+        linear_force: (0.0, 0.0, 0.0),
+        orbital_velocity: (0.0, 0.0, 0.0),
+        radial_velocity: 0.0,
+        drag: 2.4,
+        turbulence_strength: 0.9,
+        turbulence_frequency: 3.0,
+    ),
+    color: (
+        enabled: true,
+        gradient: (
+            stops: ((0.0, (1.0, 1.0, 0.95, 1.0)), (0.16, (1.0, 0.72, 0.2, 1.0)), (0.45, (0.9, 0.22, 0.03, 0.9)), (1.0, (0.09, 0.07, 0.06, 0.0))),
+        ),
+    ),
+    size: (
+        enabled: true,
+        curve: EaseOutGrow,
+    ),
+    texture_sheet: (
+        enabled: false,
+        tiles_x: 1,
+        tiles_y: 1,
+        cycles: 1.0,
+        random_start_frame: false,
+    ),
+    renderer: (
+        collide_with_ground: false,
+        ground_y: 0.0,
+        collide_with_scene_colliders: false,
+        bounce: 0.45,
+        dampen: 0.2,
+        lifetime_loss_on_hit: 0.0,
+        render_mode: Billboard,
+        blend_mode: AlphaBlend,
+        texture_path: Some("assets/textures/particle_soft.png"),
+    ),
+)

@@ -1,0 +1,16 @@
+[package]
+name = "nuts_scripting"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description.workspace = true
+
+[dependencies]
+nuts_core.workspace = true
+glam.workspace = true
+mlua.workspace = true
+ron.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

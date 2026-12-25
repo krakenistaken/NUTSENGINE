@@ -1,0 +1,99 @@
+(
+    main: (
+        duration: 5.0,
+        looping: true,
+        prewarm: true,
+        start_delay: 0.0,
+        start_lifetime: (
+            min: 0.7,
+            max: 1.5,
+        ),
+        start_speed: (
+            min: 5.5,
+            max: 8.5,
+        ),
+        start_size: (
+            min: 0.05,
+            max: 0.13,
+        ),
+        start_rotation_deg: (
+            min: 0.0,
+            max: 360.0,
+        ),
+        angular_velocity_deg: (
+            min: -240.0,
+            max: 240.0,
+        ),
+        start_color_a: (1.0, 1.0, 0.9, 1.0),
+        start_color_b: (1.0, 0.85, 0.55, 1.0),
+        gravity_modifier: 1.2,
+        simulation_space: World,
+        simulation_speed: 1.0,
+        max_particles: 900,
+        play_on_awake: true,
+    ),
+    emission: (
+        enabled: true,
+        rate_over_time: 100.0,
+        rate_over_distance: 0.0,
+        bursts: [
+            (
+                time: 0.0,
+                count_min: 24,
+                count_max: 32,
+                cycles: 1,
+                interval: 0.0,
+                probability: 1.0,
+            ),
+        ],
+    ),
+    shape: (
+        shape: Cone(
+            angle_deg: 12.0,
+            radius: 0.06,
+            length: 0.18,
+            emit_from_volume: true,
+        ),
+        randomize_direction: 0.2,
+    ),
+    velocity: (
+        enabled: true,
+        linear_force: (0.0, 0.0, 0.0),
+        orbital_velocity: (0.0, 0.0, 0.0),
+        radial_velocity: 0.0,
+        drag: 0.12,
+        turbulence_strength: 0.12,
+        turbulence_frequency: 3.6,
+    ),
+    color: (
+        enabled: true,
+        gradient: (
+            stops: ((0.0, (1.0, 1.0, 0.92, 1.0)), (0.3, (1.0, 0.72, 0.22, 1.0)), (0.75, (1.0, 0.3, 0.05, 0.8)), (1.0, (0.6, 0.05, 0.0, 0.0))),
+        ),
+    ),
+    size: (
+        enabled: true,
+        curve: LinearShrink,
+    ),
+    texture_sheet: (
+        enabled: false,
+        tiles_x: 1,
+        tiles_y: 1,
+        cycles: 1.0,
+        random_start_frame: false,
+    ),
+    renderer: (
+        collide_with_ground: true,
+        ground_y: 0.0,
+        collide_with_scene_colliders: false,
+        bounce: 0.65,
+        dampen: 0.15,
+        lifetime_loss_on_hit: 0.04,
+        render_mode: StretchedBillboard(
+            speed_scale: 0.15,
+            length_scale: 1.8,
+        ),
+        blend_mode: Additive,
+        texture_path: Some("assets/textures/particle_spark.png"),
+    ),
+)

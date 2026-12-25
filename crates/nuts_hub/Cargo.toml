@@ -1,0 +1,21 @@
+[package]
+name = "nuts_hub"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description.workspace = true
+
+[[bin]]
+name = "nuts_hub"
+path = "src/main.rs"
+
+[dependencies]
+nuts_core.workspace = true
+nuts_renderer.workspace = true
+egui.workspace = true
+egui-winit.workspace = true
+wgpu.workspace = true
+winit.workspace = true
+rfd.workspace = true
+env_logger.workspace = true
+log.workspace = true

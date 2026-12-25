@@ -1,0 +1,37 @@
+; NUTSSTUDIO static FBX starter: Ancient Obelisk
+; Static geometry with one PBR material and no skin deformers.
+Objects: {
+    Geometry: 100, "Geometry::AncientObelisk", "Mesh" {
+        Vertices: *24 {
+            a: -0.5,0,-0.5, 0.5,0,-0.5, 0.5,0,0.5, -0.5,0,0.5, -0.28,2.8,-0.28, 0.28,2.8,-0.28, 0.28,2.8,0.28, -0.28,2.8,0.28
+        }
+        PolygonVertexIndex: *36 {
+            a: 0,1,2,-1, 0,2,3,-1, 4,6,5,-1, 4,7,6,-1, 0,4,5,-1, 0,5,1,-1, 1,5,6,-1, 1,6,2,-1, 2,6,7,-1, 2,7,3,-1, 3,7,4,-1, 3,4,0,-1
+        }
+        LayerElementNormal: 0 {
+            Normals: *24 { a: 0,0,-1, 0,0,-1, 0,0,-1, 0,0,-1, 0,0,1, 0,0,1, 0,0,1, 0,0,1 }
+        }
+        LayerElementUV: 0 {
+            UV: *16 { a: 0,0, 1,0, 1,1, 0,1, 0,0, 1,0, 1,1, 0,1 }
+            UVIndex: *8 { a: 0,1,2,3,4,5,6,7 }
+        }
+    }
+    Model: 300, "Model::Ancient Obelisk", "Mesh" {
+        Properties70: {
+            P: "Lcl Translation", "Lcl Translation", "", "A",0,0,0
+            P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+            P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+        }
+    }
+    Material: 200, "Material::Ancient Stone", "" {
+        Properties70: {
+            P: "DiffuseColor", "Color", "", "A",0.32,0.30,0.26,1
+            P: "SpecularColor", "Color", "", "A",0.18,0.18,0.18,1
+            P: "ShininessExponent", "Number", "", "A",22
+        }
+    }
+}
+Connections: {
+    C: "OO", 100, 300
+    C: "OO", 200, 300
+}

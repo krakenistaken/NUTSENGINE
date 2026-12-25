@@ -1,0 +1,18 @@
+(
+    name: "texture-a",
+    shading_model: PbrLit,
+    alpha_mode: Opaque,
+    base_color: (1.0, 1.0, 1.0, 1.0),
+    albedo_texture: Some("Textures/texture-a.png"),
+    normal_map: None,
+    normal_strength: 1.0,
+    metallic: 0.0,
+    smoothness: 0.5,
+    reflectance: 0.5,
+    emission_enabled: false,
+    emission_color: (0.0, 0.0, 0.0),
+    emission_intensity: 1.0,
+    uv_tiling: (1.0, 1.0),
+    uv_offset: (0.0, 0.0),
+    double_sided: false,
+)

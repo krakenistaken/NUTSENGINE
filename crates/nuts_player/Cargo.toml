@@ -1,0 +1,19 @@
+[package]
+name = "nuts_player"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description.workspace = true
+
+[[bin]]
+name = "nuts_player"
+path = "src/main.rs"
+
+[dependencies]
+nuts_core.workspace = true
+nuts_renderer.workspace = true
+nuts_scripting.workspace = true
+glam.workspace = true
+winit.workspace = true
+env_logger.workspace = true
+log.workspace = true
